@@ -1,0 +1,33 @@
+name: Build Windows portable
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'logo.png'
+      - 'logo.ico'
+      - 'desktop/**'
+      - '.github/workflows/windows-build.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build-portable:
+    runs-on: windows-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Build portable zip
+        shell: powershell
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File .\desktop\build.ps1
+
+      - name: Upload portable artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: API-Checker-portable-win-x64
+          path: portable/API Checker-portable-win-x64.zip
+          if-no-files-found: error

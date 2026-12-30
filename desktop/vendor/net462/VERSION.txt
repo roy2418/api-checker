@@ -1,0 +1,1 @@
+Microsoft.NETFramework.ReferenceAssemblies.net462 1.0.3 (reference assemblies only; not redistributed in portable output)

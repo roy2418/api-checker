@@ -1,0 +1,42 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.roy2418.apichecker'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.roy2418.apichecker'
+        minSdk 21
+        targetSdk 35
+        versionCode 1
+        versionName '1.1.0'
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+// Keep one source of truth: copy the current web build into the APK assets.
+def webRoot = rootProject.file('../..')
+
+tasks.register('syncWebAssets', Copy) {
+    from(new File(webRoot, 'index.html'))
+    from(new File(webRoot, 'logo.png'))
+    into(layout.projectDirectory.dir('src/main/assets/www'))
+}
+
+afterEvaluate {
+    tasks.named('preBuild') {
+        dependsOn tasks.named('syncWebAssets')
+    }
+}
