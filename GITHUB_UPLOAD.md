@@ -1,16 +1,23 @@
-# راهنمای آپلود و انتشار مستندات API Checker
+# راهنمای آپلود و انتشار API Checker
 
-## وضعیت فعلی مخزن
+## وضعیت فعلی GitHub
 
 - مخزن: <https://github.com/roy2418/api-checker> — شاخه `main`
 - نسخه منتشرشده: **[v1.1.0](https://github.com/roy2418/api-checker/releases/tag/v1.1.0)**
-- فایل ضمیمه Release: `API.Checker-portable-win-x64.zip`
-- دانلود مستقیم: <https://github.com/roy2418/api-checker/releases/download/v1.1.0/API.Checker-portable-win-x64.zip>
-- نسخه وب: `index.html` و `logo.png` در ریشه مخزن هستند؛ **GitHub Pages هنوز فعال نیست** (در زمان آماده‌سازی این راهنما بررسی شد).
+- فایل ضمیمه فعلی Release: `API.Checker-portable-win-x64.zip` (نسخه قدیمی؛ با zip بازسازی‌شده جایگزین شود)
+- دانلود مستقیم پرتابل: <https://github.com/roy2418/api-checker/releases/download/v1.1.0/API.Checker-portable-win-x64.zip>
+- نسخه وب: `index.html`، `logo.png` و `assets/` در ریشه مخزن هستند؛ **GitHub Pages هنوز فعال نیست**.
+- بسته وب آماده ضمیمه‌شدن به Release: `dist/API.Checker-web-bundle.zip`
 
-این راهنما برای آپلود همین تغییرات مستندات است: `README.md` انگلیسی، `README.fa.md` فارسی، پوشه `assets/` (GIF و اسکرین‌شات‌ها) و همین فایل. نیازی به ساخت Release جدید برای تغییرات مستندات نیست.
+این به‌روزرسانی شامل سه بخش است:
 
-## ۱) بررسی تغییرات
+1. تغییر کد برنامه برای عوض‌شدن GIF پنجره About با زبان انتخاب‌شده (`index.html` و نسخه پرتابل).
+2. اضافه‌شدن `assets/demo-en.gif` و `assets/demo-fa.gif` و ساخت بسته وب (`scripts/build-web-bundle.ps1`).
+3. به‌روزرسانی READMEها و همین راهنما برای دانلود دو نسخه (پرتابل ویندوز + بسته وب).
+
+`dist/API.Checker-web-bundle.zip` و `portable/` در Git نیستند (`.gitignore`)؛ zipها باید به‌صورت دستی به Release ضمیمه شوند.
+
+## ۱) بررسی و آپلود فایل‌ها
 
 در PowerShell وارد پوشه پروژه شو:
 
@@ -19,36 +26,45 @@ cd "C:\Users\ASUS\Desktop\agant"
 git status --short
 ```
 
-اگر دستور `git` شناخته نشد، Git for Windows را نصب کن یا از مسیر کامل استفاده کن (روی این سیستم در `C:\Program Files\Git\cmd\git.exe` بود):
+اگر `git` در PATH نبود:
 
 ```powershell
 & "C:\Program Files\Git\cmd\git.exe" status --short
 ```
 
-فایل‌های این به‌روزرسانی باید شامل این‌ها باشند:
+فایل‌هایی که باید در این commit باشند:
 
 ```text
-README.md
-README.fa.md
-GITHUB_UPLOAD.md
-assets/demo.gif
+index.html                         (پیش‌نمایش GIF وابسته به زبان در About)
+desktop/build.ps1                  (کپی‌کردن assets داخل نسخه پرتابل)
+.gitignore                         (اضافه‌شدن dist/)
+README.md                          (انگلیسی؛ GIF انگلیسی، دانلود بسته وب)
+README.fa.md                       (فارسی؛ GIF فارسی، دانلود بسته وب)
+GITHUB_UPLOAD.md                   (همین راهنما)
+assets/README.md
+assets/demo-en.gif                 (جدید؛ جایگزین demo.gif قدیمی)
+assets/demo-fa.gif                 (جدید)
+assets/screenshot-about.png        (به‌روز؛ About با پیش‌نمایش GIF)
 assets/screenshot-main.png
 assets/screenshot-main-fa.png
 assets/screenshot-dropdowns.png
 assets/screenshot-base-url-helper.png
-assets/screenshot-about.png
 assets/screenshot-theme-menu.png
 assets/screenshot-dark.png
+scripts/build-web-bundle.ps1       (اسکریپت ساخت zip وب)
+scripts/web-bundle-README.txt      (README داخل zip وب)
 ```
 
-مطمئن شو این‌ها staged نمی‌شوند: `portable/`، `.build/`، `**/data/`، `**/secrets.dat`، `*.log`، `*.apk`، `*.aab`، `*.keystore`، `mobile/android/local.properties` و خروجی‌های Gradle. همه در `.gitignore` هستند.
+اگر `assets/demo.gif` قبلاً در مخزن بوده، با `git add` حذفش هم stage می‌شود؛ در نسخه جدید لینکی به آن نیست.
 
-## ۲) Commit و push (روش Git)
+فایل‌های زیر را **commit نکن** (خارج از Git هستند و در `.gitignore` آمده‌اند): `dist/`، `portable/`، `.build/`، `**/data/`، `**/secrets.dat`، `*.log`، `*.apk`، `*.aab`، `*.keystore`، `mobile/android/local.properties` و خروجی‌های Gradle.
+
+### Commit و push
 
 ```powershell
-git add README.md README.fa.md GITHUB_UPLOAD.md assets
+git add index.html desktop/build.ps1 .gitignore README.md README.fa.md GITHUB_UPLOAD.md assets scripts
 git status
-git commit -m "Docs: bilingual README, real screenshots and demo GIF"
+git commit -m "Add language-aware demo GIFs and web bundle for Releases"
 git push origin main
 ```
 
@@ -59,64 +75,88 @@ git pull --rebase origin main
 git push origin main
 ```
 
-ورود با Git Credential Manager یا Personal Access Token انجام می‌شود. توکن را در فایل‌های پروژه یا چت قرار نده.
-
 ### روش جایگزین: GitHub Desktop
 
 1. GitHub Desktop را باز کن و مخزن محلی `C:\Users\ASUS\Desktop\agant` را انتخاب کن.
-2. در تب **Changes** فایل‌های بالا را بررسی و stage کن.
-3. Commit با پیام `Docs: bilingual README, real screenshots and demo GIF`.
+2. در تب **Changes** فایل‌های بالا را stage کن.
+3. Commit با پیام `Add language-aware demo GIFs and web bundle for Releases`.
 4. **Push origin** را بزن.
+
+## ۲) به‌روزرسانی فایل‌های Release (پرتابل + بسته وب)
+
+دو فایل خروجی با نام‌های دقیقِ Release در پوشه `dist` آماده‌اند:
+
+```text
+C:\Users\ASUS\Desktop\agant\dist\API.Checker-portable-win-x64.zip   (کپی تغییرنام‌یافته از خروجی بازسازی‌شده؛ حدود ۵٫۶ مگابایت)
+C:\Users\ASUS\Desktop\agant\dist\API.Checker-web-bundle.zip             (بسته وب؛ حدود ۳٫۴ مگابایت)
+```
+
+> فایل پرتابل فعلی روی Release v1.1.0 نسخه قدیمی (قبل از تغییرات GIF) است. برای اینکه دانلود پرتابل هم رفتار جدید را داشته باشد، آن را با zip بازسازی‌شده عوض کن. فایل `dist\API.Checker-portable-win-x64.zip` همان کپی با نام نقطه‌دار و آماده آپلود است.
+
+### روش ساده: ضمیمه به همان v1.1.0
+
+لینک‌های README به نسخه `v1.1.0` اشاره می‌کنند؛ پس همین روش توصیه می‌شود:
+
+1. وارد <https://github.com/roy2418/api-checker/releases/tag/v1.1.0> شو.
+2. روی **Edit release** بزن.
+3. فایل قدیمی `API.Checker-portable-win-x64.zip` را از بخش Assets حذف کن.
+4. از بخش **Attach binaries by dropping them here or selecting them**، این دو فایل را آپلود کن:
+   - `C:\Users\ASUS\Desktop\agant\dist\API.Checker-portable-win-x64.zip`
+   - `C:\Users\ASUS\Desktop\agant\dist\API.Checker-web-bundle.zip`
+5. مطمئن شو نام فایل‌ها روی GitHub دقیقاً `API.Checker-portable-win-x64.zip` و `API.Checker-web-bundle.zip` است.
+6. **Update release** را بزن (نیازی به ساخت Tag جدید نیست).
+7. لینک‌های مستقیم زیر باید بعد از آپلود کار کنند (پاسخ 200):
+   - <https://github.com/roy2418/api-checker/releases/download/v1.1.0/API.Checker-portable-win-x64.zip> (حجم جدید حدود ۵٫۶ مگابایت)
+   - <https://github.com/roy2418/api-checker/releases/download/v1.1.0/API.Checker-web-bundle.zip> (حدود ۳٫۴ مگابایت)
+
+نکته: نام فایل‌ها در README با نقطه است؛ اگر نام فایل را روی GitHub تغییر دادی، لینک READMEها و همین راهنما را هم عوض کن. دکمه/لینک دانلود در README یک لینک Markdown معمولی است و به تنظیم دیگری در GitHub نیاز ندارد. گزینه **Set as the latest release** را هنگام Edit روشن نگه دار.
+
+### روش جایگزین: ساخت Release بعدی (v1.1.1)
+
+اگر ترجیح می‌دهی Release جدید بسازی:
+
+1. **Releases → Draft a new release**، Tag جدید `v1.1.1`، عنوان `API Checker v1.1.1`.
+2. **هر دو** فایل زیر را ضمیمه کن:
+   - `C:\Users\ASUS\Desktop\agant\dist\API.Checker-portable-win-x64.zip`
+   - `C:\Users\ASUS\Desktop\agant\dist\API.Checker-web-bundle.zip`
+3. Tagهای داخل READMEها، `GITHUB_UPLOAD.md` و متن Release را از `v1.1.0` به `v1.1.1` عوض کن.
+4. Publish release کن.
 
 ## ۳) بررسی بعد از push
 
-- [ ] صفحه اصلی مخزن `README.md` انگلیسی را نشان می‌دهد.
-- [ ] لینک بالای README به `README.fa.md` کار می‌کند و در نسخه فارسی هم لینک بازگشت به English هست.
-- [ ] GIF نمایشی و همه اسکرین‌شات‌ها در GitHub لود می‌شوند (مسیرها نسبت به ریشه‌اند: `assets/...`).
-- [ ] لینک مستقیم دانلود Release v1.1.0 کار می‌کند.
-- [ ] بخش «وضعیت نسخه وب» در README با واقعیت مخزن هماهنگ است.
+- [ ] صفحه اصلی مخزن README انگلیسی را نشان می‌دهد و لینک بالای آن به `README.fa.md` کار می‌کند.
+- [ ] GIF انگلیسی (`assets/demo-en.gif`) و فارسی (`assets/demo-fa.gif`) در GitHub لود می‌شوند.
+- [ ] در برنامه، با تغییر زبان و باز کردن **About / درباره**، GIF به همان زبان عوض می‌شود (برای تست: صفحه را روی `file://` یا Pages باز کن؛ نسخه پرتابل هم همین assets را دارد).
+- [ ] فایل پرتابل Release با نسخه بازسازی‌شده جایگزین شده و حجم جدیدش حدود ۵٫۶ مگابایت است.
+- [ ] بسته وب به Release ضمیمه شده و لینک مستقیم آن 200 می‌دهد.
+- [ ] لینک مستقیم پرتابل همچنان 200 می‌دهد.
+- [ ] `secrets.dat`، `data/`، `dist/`، `portable/` و `.build/` در مخزن نیستند.
 
-## ۴) Release v1.1.0 و لینک دانلود
+## ۴) نسخه وب و GitHub Pages
 
-Release از قبل منتشر شده است. صفحه آن:
+نسخه وب از فایل‌های ریشه استفاده می‌کند: `index.html`، `logo.png`، `logo.ico` و `assets/demo-en.gif` + `assets/demo-fa.gif` (برای پیش‌نمایش About). هیچ فایل جدیدی برای Pages لازم نیست.
 
-<https://github.com/roy2418/api-checker/releases/tag/v1.1.0>
+Pages هنوز فعال نیست. برای فعال‌سازی:
 
-لینک مستقیم فایل:
+1. GitHub → **Settings → Pages**
+2. **Build and deployment → Deploy from a branch**
+3. Branch: **`main`**، Folder: **`/ (root)`** → **Save**
+4. آدرس نسخه وب بعد از deploy: <https://roy2418.github.io/api-checker/>
 
-<https://github.com/roy2418/api-checker/releases/download/v1.1.0/API.Checker-portable-win-x64.zip>
+اگر Pages را فعال کردی، عبارت «Pages هنوز فعال نشده است» را در READMEها و همین فایل به لینک زنده به‌روز کن. `localStorage` نسخه Pages با نسخه `file://` یکی نیست و CORS در نسخه وب اعمال می‌شود.
 
-نام فایل روی GitHub با نقطه است (`API.Checker-portable-win-x64.zip`)؛ لینک‌های README هم دقیقاً همین نام را دارند. اگر بعداً فایل Release را عوض کردی، از **Releases → Edit release** فایل قدیمی را حذف و نسخه جدید را با همان نام آپلود کن، یا لینک README را با نام جدید به‌روز کن. دکمه/لینک دانلود در README یک لینک Markdown معمولی است و به تنظیم خاصی در GitHub نیاز ندارد. برای اینکه Release به‌عنوان Latest نمایش داده شود، هنگام ویرایش گزینه **Set as the latest release** را روشن نگه دار.
+## ۵) ساخت مجدد فایل‌ها (اختیاری)
 
-## ۵) نسخه وب و فعال‌سازی GitHub Pages
+```powershell
+# نسخه پرتابل ویندوز (شامل app/assets/demo-*.gif)
+powershell -NoProfile -ExecutionPolicy Bypass -File .\desktop\build.ps1
 
-نسخه وب از قبل در ریشه مخزن است:
+# بسته وب تمیز (index.html + logo.png + logo.ico + GIFها + README.txt)
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\build-web-bundle.ps1
+```
 
-- [`index.html`](index.html)
-- [`logo.png`](logo.png)
-
-Pages در حال حاضر فعال نیست. برای انتشار:
-
-1. در GitHub وارد **Settings → Pages** شو.
-2. در **Build and deployment** گزینه **Deploy from a branch** را انتخاب کن.
-3. Branch را **`main`** و Folder را **`/ (root)`** بگذار و **Save** را بزن.
-4. چند دقیقه صبر کن تا deployment تمام شود؛ آدرس نسخه وب این خواهد بود:
-   <https://roy2418.github.io/api-checker/>
-
-هیچ فایل یا workflow اضافه‌ای برای این روش لازم نیست. اگر بعد از فعال‌سازی، README را به‌روز کردی، جمله «Pages هنوز فعال نیست» را به لینک زنده تغییر بده. توجه: `localStorage` نسخه Pages با نسخه `file://` یکی نیست و CORS در نسخه وب اعمال می‌شود.
-
-> اگر می‌خواهی نسخه وب را به‌صورت فایل آفلاین در Release هم داشته باشی، می‌توانی `index.html` و `logo.png` را zip کنی و به همان Release ضمیمه کنی؛ اما برای نمایش آنلاین، GitHub Pages کافی است.
+خروجی‌ها: `portable/API Checker-portable-win-x64.zip` و `dist/API.Checker-web-bundle.zip`.
 
 ## ۶) GitHub Actions (اختیاری)
 
-workflow موجود در `.github/workflows/windows-build.yml` با تغییر `index.html`، `desktop/**` یا اجرای دستی، نسخه پرتابل را روی `windows-latest` می‌سازد و zip را به‌عنوان Artifact در تب Actions قرار می‌دهد. تغییرات صرفاً مستندات (README/assets) این workflow را اجرا نمی‌کنند؛ این طبیعی است.
-
-## چک‌لیست نهایی
-
-- [ ] `README.md` انگلیسی و `README.fa.md` فارسی در ریشه مخزن هستند.
-- [ ] هر دو فایل لینک جابه‌جایی زبان در بالا دارند.
-- [ ] `assets/demo.gif` و اسکرین‌شات‌ها آپلود شده‌اند.
-- [ ] `secrets.dat`، `data/`، `portable/` و `.build/` در مخزن نیستند.
-- [ ] Release v1.1.0 و فایل `API.Checker-portable-win-x64.zip` سالم هستند.
-- [ ] (اختیاری) GitHub Pages فعال است و `https://roy2418.github.io/api-checker/` باز می‌شود.
-- [ ] (اختیاری) در صورت فعال‌شدن Pages، وضعیت «فعال نشده» در READMEها به‌روز شده است.
+workflow موجود در `.github/workflows/windows-build.yml` با تغییر `index.html`، `desktop/**` یا اجرای دستی، نسخه پرتابل را روی `windows-latest` می‌سازد و zip را به‌عنوان Artifact در تب Actions قرار می‌دهد. بسته وب فعلاً به‌صورت خودکار در workflow ساخته نمی‌شود و با اسکریپت بالا به‌صورت محلی ساخته و دستی ضمیمه می‌شود.

@@ -8,6 +8,7 @@
 # Generated builds (attach portable zip to GitHub Releases instead)
 .build/
 portable/
+dist/
 *.apk
 *.aab
 *.keystore

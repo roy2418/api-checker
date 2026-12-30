@@ -10,9 +10,11 @@ API Checker is a lightweight, local-first workbench for OpenAI-compatible APIs. 
 
 ## 🎬 Demo
 
-![Animated tour of API Checker: main UI, unified dropdowns, Base URL helper, About dialog and themes](assets/demo.gif)
+![Animated tour of API Checker: main UI, unified dropdowns, Base URL helper, About dialog and themes](assets/demo-en.gif)
 
 *A real capture of the app using a local demo API. The API key shown in the capture is a dummy value.*
+
+*The demo preview inside the app's **About** dialog also follows the selected language: `assets/demo-en.gif` in English and `assets/demo-fa.gif` in Persian, with a safe fallback if one file is missing.*
 
 ## 📸 Screenshots
 
@@ -41,18 +43,23 @@ API Checker is a lightweight, local-first workbench for OpenAI-compatible APIs. 
 - **Clean, consistent dropdowns:** profile, Language, and Theme menus share the same styling — border, shadow, typography, spacing, selection mark, and opening animation. They work with mouse and keyboard (Arrow keys, Home/End, Enter/Space, Escape, click outside).
 - **Languages:** English (default) and Persian, with instant direction switching (LTR/RTL) and localized UI, dialogs, alerts, and chat messages.
 - **Themes:** System (default, follows the OS live), Dark, and Light.
-- **About dialog:** author `roy2418` with links to the repository, releases, and issues.
+- **About dialog:** author `roy2418` with links to the repository, releases, and issues, plus a language-aware demo GIF preview.
 - **Local and private by design:** chats and test results are kept in memory for the current tab only; profile data stays in your browser/app storage.
 
-## 📦 Download and run (Windows 10/11, x64)
+## 📦 Download
 
-**Direct download — release v1.1.0:**
+Everything is published on the [Releases page](https://github.com/roy2418/api-checker/releases). Release **v1.1.0** has two downloads:
 
-[⬇️ API.Checker-portable-win-x64.zip](https://github.com/roy2418/api-checker/releases/download/v1.1.0/API.Checker-portable-win-x64.zip)
+| Build | Best for | Direct download (v1.1.0) |
+| --- | --- | --- |
+| **Windows portable** | Windows 10/11 x64; native HTTP bridge + DPAPI key storage | [⬇️ API.Checker-portable-win-x64.zip](https://github.com/roy2418/api-checker/releases/download/v1.1.0/API.Checker-portable-win-x64.zip) |
+| **Web bundle (HTML)** | Linux, macOS, Windows or any modern browser; no install, no native bridge | [⬇️ API.Checker-web-bundle.zip](https://github.com/roy2418/api-checker/releases/download/v1.1.0/API.Checker-web-bundle.zip) |
 
-Or browse the [Releases page](https://github.com/roy2418/api-checker/releases) for this and future versions.
+> The web bundle is attached to the same `v1.1.0` release. If it is not listed yet, attach `dist/API.Checker-web-bundle.zip` to that release (see [GITHUB_UPLOAD.md](GITHUB_UPLOAD.md)) or build it with `scripts/build-web-bundle.ps1`.
 
-1. Download the zip from the release.
+### Run the Windows portable build
+
+1. Download the portable zip from the release.
 2. Extract the folder to any location you can write to (for example `D:\Tools\API Checker`).
 3. Run **`API Checker.exe`**. No installer and no Administrator rights are needed.
 
@@ -69,7 +76,9 @@ Or browse the [Releases page](https://github.com/roy2418/api-checker/releases) f
 
 ## 🌐 Web version
 
-The web version is the repository's [`index.html`](index.html) together with [`logo.png`](logo.png). Open `index.html` in Chrome or Edge — no server or build step is required. You can also use it from any static web host.
+The web version is the repository's [`index.html`](index.html) together with [`logo.png`](logo.png). Open `index.html` in Chrome, Edge, Firefox or Safari — no server or build step is required. You can also use it from any static web host.
+
+For Linux, macOS or an offline copy on Windows, use the **web bundle** from the Downloads table above (`API.Checker-web-bundle.zip`). Extract it, keep `index.html`, `logo.png`, `logo.ico` and the `assets/` folder together, then open `index.html`. The bundle contains no `secrets.dat`, `data/`, or temporary files.
 
 **GitHub Pages status:** Pages is **not enabled yet** (checked while preparing these docs). Everything needed is already in the repository root, so no extra files are required. To publish the web version:
 
@@ -117,11 +126,19 @@ Important differences from the Windows portable build:
 powershell -NoProfile -ExecutionPolicy Bypass -File .\desktop\build.ps1
 ```
 
-The script copies the web app into `portable/API Checker/app/`, compiles `desktop/Program.cs` against the vendored .NET Framework 4.6.2 reference assemblies, places the WebView2 files and icon next to `API Checker.exe`, and creates `portable/API Checker-portable-win-x64.zip`.
+The script copies the web app and its demo GIF assets into `portable/API Checker/app/`, compiles `desktop/Program.cs` against the vendored .NET Framework 4.6.2 reference assemblies, places the WebView2 files and icon next to `API Checker.exe`, and creates `portable/API Checker-portable-win-x64.zip`.
 
 **Android scaffold:** open `mobile/android` in Android Studio, or run `.\gradlew.bat assembleDebug` there (JDK 17, Android SDK Platform 35). See [`mobile/README.md`](mobile/README.md).
 
 **Web:** edit `index.html` and `logo.png` directly. The page is a single self-contained HTML file plus the local logo asset.
+
+**Web bundle:** build a clean zip for Releases (Linux/macOS/Windows browsers) with:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\build-web-bundle.ps1
+```
+
+This creates `dist/API.Checker-web-bundle.zip` containing `index.html`, `logo.png`, `logo.ico`, `assets/demo-en.gif`, `assets/demo-fa.gif` and `README.txt`.
 
 ### Project layout
 
@@ -130,7 +147,9 @@ index.html                    Web app (plus logo.png)
 logo.png / logo.ico           Transparent brand logo and Windows icon
 README.md / README.fa.md      English and Persian documentation
 GITHUB_UPLOAD.md              Upload, release and Pages guide
-assets/                       Demo GIF and real UI screenshots
+assets/                       demo-en.gif, demo-fa.gif and real UI screenshots
+scripts/                      build-web-bundle.ps1 and the web bundle README
+dist/                         Generated web bundle (git-ignored; attach to Releases)
 desktop/                      WebView2 host, DPAPI bridge and Windows build script
 mobile/                       Android WebView scaffold and build notes
 portable/                     Generated portable build (git-ignored; use Releases)
@@ -145,6 +164,6 @@ Contributions and feedback are welcome. Open an [issue](https://github.com/roy24
 - If you change UI text, update both English and Persian strings and test both directions.
 - If you change the web UI, check the Windows portable build too (`desktop/build.ps1` copies the root web files).
 - Never attach API keys, tokens, or personal data to an issue or screenshot.
-- Screenshots and the demo GIF live in `assets/`; refresh them after major UI changes.
+- Screenshots and both demo GIFs live in `assets/`; refresh them after major UI changes.
 
 If API Checker is useful to you, a ⭐ on the [repository](https://github.com/roy2418/api-checker) is appreciated.

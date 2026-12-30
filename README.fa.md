@@ -10,9 +10,11 @@ API Checker یک کارگاه سبک و محلی برای APIهای سازگار
 
 ## 🎬 نمایش
 
-![نمایش متحرک API Checker: رابط اصلی، دراپ‌داون‌های یک‌پارچه، دستیار Base URL، پنجره درباره و تم‌ها](assets/demo.gif)
+![نمایش متحرک API Checker: رابط اصلی، دراپ‌داون‌های یک‌پارچه، دستیار Base URL، پنجره درباره و تم‌ها](assets/demo-fa.gif)
 
 *ضبط واقعی برنامه با یک API نمایشی محلی. کلید API داخل تصویر یک مقدار نمایشی است.*
+
+*پیش‌نمایش GIF داخل پنجره **درباره** هم با زبان انتخاب‌شده عوض می‌شود: `assets/demo-en.gif` در انگلیسی و `assets/demo-fa.gif` در فارسی؛ اگر یکی از فایل‌ها نبود، fallback امن نمایش داده می‌شود.*
 
 ## 📸 اسکرین‌شات‌ها
 
@@ -41,18 +43,23 @@ API Checker یک کارگاه سبک و محلی برای APIهای سازگار
 - **دراپ‌داون‌های یک‌دست:** منوهای انتخاب پروفایل، Language و Theme ظاهر کاملاً یکسانی دارند: border، سایه، فونت، فاصله، تیک انتخاب و انیمیشن بازشدن. با ماوس و کیبورد (Arrowها، Home/End، Enter/Space، Escape و کلیک بیرون) کار می‌کنند.
 - **زبان‌ها:** انگلیسی (پیش‌فرض) و فارسی؛ با تغییر زبان، جهت صفحه (LTR/RTL) و متن‌ها، دیالوگ‌ها، هشدارها و پیام‌های چت همان لحظه عوض می‌شوند.
 - **تم‌ها:** System (پیش‌فرض، زنده از سیستم‌عامل پیروی می‌کند)، Dark و Light.
-- **پنجره درباره:** سازنده `roy2418` و لینک‌های مخزن، نسخه‌ها و مسائل.
+- **پنجره درباره:** سازنده `roy2418`، لینک‌های مخزن، نسخه‌ها و مسائل، به‌همراه پیش‌نمایش GIF هماهنگ با زبان انتخاب‌شده.
 - **محلی و خصوصی:** گفتگوها و نتیجه‌های تست فقط تا بستن همین تب در حافظه می‌مانند؛ داده‌های پروفایل در حافظه مرورگر یا برنامه می‌مانند.
 
-## 📦 دانلود و اجرا (ویندوز ۱۰/۱۱، x64)
+## 📦 دانلود
 
-**دانلود مستقیم — نسخه v1.1.0:**
+همه فایل‌ها در صفحه [Releases](https://github.com/roy2418/api-checker/releases) منتشر می‌شوند. نسخه **v1.1.0** دو دانلود دارد:
 
-[⬇️ API.Checker-portable-win-x64.zip](https://github.com/roy2418/api-checker/releases/download/v1.1.0/API.Checker-portable-win-x64.zip)
+| نسخه | مناسب برای | دانلود مستقیم (v1.1.0) |
+| --- | --- | --- |
+| **پرتابل ویندوز** | Windows 10/11 x64؛ پل HTTP بومی + ذخیره امن DPAPI | [⬇️ API.Checker-portable-win-x64.zip](https://github.com/roy2418/api-checker/releases/download/v1.1.0/API.Checker-portable-win-x64.zip) |
+| **بسته وب (HTML)** | لینوکس، مک، ویندوز یا هر مرورگر مدرن؛ بدون نصب و بدون پل بومی | [⬇️ API.Checker-web-bundle.zip](https://github.com/roy2418/api-checker/releases/download/v1.1.0/API.Checker-web-bundle.zip) |
 
-یا صفحه [Releases](https://github.com/roy2418/api-checker/releases) را برای این نسخه و نسخه‌های بعدی ببین.
+> بسته وب به همان Release نسخه `v1.1.0` ضمیمه می‌شود. اگر هنوز در لیست فایل‌ها نیست، فایل `dist/API.Checker-web-bundle.zip` را به همان Release اضافه کن (راهنما در [GITHUB_UPLOAD.md](GITHUB_UPLOAD.md)) یا با `scripts/build-web-bundle.ps1` بسازش.
 
-1. فایل zip را از بخش Releases دانلود کن.
+### اجرای نسخه پرتابل ویندوز
+
+1. فایل zip پرتابل را از بخش Releases دانلود کن.
 2. پوشه را در جایی که اجازه نوشتن داری باز کن (مثلاً `D:\Tools\API Checker`).
 3. فایل **`API Checker.exe`** را اجرا کن. نصب‌کننده و دسترسی Administrator لازم نیست.
 
@@ -69,7 +76,9 @@ API Checker یک کارگاه سبک و محلی برای APIهای سازگار
 
 ## 🌐 نسخه وب
 
-نسخه وب همان [`index.html`](index.html) ریشه مخزن به‌همراه [`logo.png`](logo.png) است. کافی است `index.html` را در Chrome یا Edge باز کنی؛ سرور یا build لازم نیست. روی هر میزبان استاتیک هم قابل استفاده است.
+نسخه وب همان [`index.html`](index.html) ریشه مخزن به‌همراه [`logo.png`](logo.png) است. کافی است `index.html` را در Chrome، Edge، Firefox یا Safari باز کنی؛ سرور یا build لازم نیست. روی هر میزبان استاتیک هم قابل استفاده است.
+
+برای لینوکس، مک یا یک نسخه آفلاین روی ویندوز، از **بسته وب** در جدول دانلود بالا استفاده کن (`API.Checker-web-bundle.zip`). آن را باز کن، `index.html`، `logo.png`، `logo.ico` و پوشه `assets/` را کنار هم نگه دار و `index.html` را باز کن. این بسته هیچ `secrets.dat`، پوشه `data/` یا فایل موقتی ندارد.
 
 **وضعیت GitHub Pages:** در زمان آماده‌سازی این مستندات، Pages **هنوز فعال نشده است** (بررسی شد). همه فایل‌های لازم در ریشه مخزن هستند و فایل اضافه‌ای لازم نیست. برای انتشار نسخه وب:
 
@@ -117,11 +126,19 @@ API Checker یک کارگاه سبک و محلی برای APIهای سازگار
 powershell -NoProfile -ExecutionPolicy Bypass -File .\desktop\build.ps1
 ```
 
-اسکریپت، نسخه وب را داخل `portable/API Checker/app/` کپی می‌کند، `desktop/Program.cs` را با reference assemblyهای .NET Framework 4.6.2 کامپایل می‌کند، فایل‌های WebView2 و آیکون را کنار `API Checker.exe` می‌گذارد و `portable/API Checker-portable-win-x64.zip` را می‌سازد.
+اسکریپت، نسخه وب و فایل‌های GIF نمایشی را داخل `portable/API Checker/app/` کپی می‌کند، `desktop/Program.cs` را با reference assemblyهای .NET Framework 4.6.2 کامپایل می‌کند، فایل‌های WebView2 و آیکون را کنار `API Checker.exe` می‌گذارد و `portable/API Checker-portable-win-x64.zip` را می‌سازد.
 
 **اسکلت اندروید:** `mobile/android` را در Android Studio باز کن یا از داخل آن `.\gradlew.bat assembleDebug` را اجرا کن (JDK 17 و Android SDK Platform 35). راهنما در [`mobile/README.md`](mobile/README.md).
 
 **وب:** مستقیم `index.html` و `logo.png` را ویرایش کن. صفحه یک فایل HTML مستقل به‌همراه لوگوی محلی است.
+
+**بسته وب:** برای ساخت zip تمیز جهت Releases (مرورگرهای لینوکس/مک/ویندوز):
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\build-web-bundle.ps1
+```
+
+خروجی `dist/API.Checker-web-bundle.zip` است و شامل `index.html`، `logo.png`، `logo.ico`، `assets/demo-en.gif`، `assets/demo-fa.gif` و `README.txt` می‌شود.
 
 ### ساختار پروژه
 
@@ -130,7 +147,9 @@ index.html                    نسخه وب (به‌همراه logo.png)
 logo.png / logo.ico           لوگوی شفاف و آیکون ویندوز
 README.md / README.fa.md      مستندات انگلیسی و فارسی
 GITHUB_UPLOAD.md              راهنمای آپلود، انتشار و Pages
-assets/                       GIF نمایشی و اسکرین‌شات‌های واقعی رابط
+assets/                       demo-en.gif، demo-fa.gif و اسکرین‌شات‌های واقعی رابط
+scripts/                      build-web-bundle.ps1 و README بسته وب
+dist/                         بسته وب تولیدشده (در Git نیست؛ به Releases ضمیمه کن)
 desktop/                      میزبان WebView2، پل DPAPI و اسکریپت ساخت ویندوز
 mobile/                       اسکلت WebView اندروید و راهنمای build
 portable/                     خروجی build پرتابل (در Git نیست؛ از Releases استفاده کن)
@@ -145,6 +164,6 @@ portable/                     خروجی build پرتابل (در Git نیست؛
 - اگر متن رابط را عوض کردی، نسخه انگلیسی و فارسی را با هم به‌روز کن و هر دو جهت را تست کن.
 - اگر رابط وب را تغییر دادی، نسخه پرتابل ویندوز را هم بررسی کن (`desktop/build.ps1` فایل‌های وب ریشه را کپی می‌کند).
 - هرگز کلید API، توکن یا اطلاعات شخصی را در Issue یا اسکرین‌شات قرار نده.
-- اسکرین‌شات‌ها و GIF در `assets/` هستند؛ بعد از تغییرات مهم رابط، آن‌ها را به‌روز کن.
+- اسکرین‌شات‌ها و هر دو GIF در `assets/` هستند؛ بعد از تغییرات مهم رابط، آن‌ها را به‌روز کن.
 
 اگر API Checker برایت مفید بود، یک ⭐ به [مخزن](https://github.com/roy2418/api-checker) بده.

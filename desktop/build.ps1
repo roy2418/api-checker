@@ -37,6 +37,10 @@ foreach ($name in @('index.html', 'logo.png', 'logo.ico')) {
     $path = Join-Path $root $name
     if (-not (Test-Path -LiteralPath $path)) { throw "Missing project file: $path" }
 }
+foreach ($name in @('demo-en.gif', 'demo-fa.gif')) {
+    $path = Join-Path $root "assets\$name"
+    if (-not (Test-Path -LiteralPath $path)) { throw "Missing media asset: $path" }
+}
 
 Write-Host "Building API Checker portable into $OutputDir"
 if (Test-Path -LiteralPath $OutputDir) {
@@ -44,9 +48,13 @@ if (Test-Path -LiteralPath $OutputDir) {
 }
 $appDir = Join-Path $OutputDir 'app'
 New-Item -ItemType Directory -Force -Path $appDir | Out-Null
+$appAssets = Join-Path $appDir 'assets'
+New-Item -ItemType Directory -Force -Path $appAssets | Out-Null
 
 Copy-Item -LiteralPath (Join-Path $root 'index.html') -Destination (Join-Path $appDir 'index.html')
 Copy-Item -LiteralPath (Join-Path $root 'logo.png') -Destination (Join-Path $appDir 'logo.png')
+Copy-Item -LiteralPath (Join-Path $root 'assets\demo-en.gif') -Destination (Join-Path $appAssets 'demo-en.gif')
+Copy-Item -LiteralPath (Join-Path $root 'assets\demo-fa.gif') -Destination (Join-Path $appAssets 'demo-fa.gif')
 Copy-Item -LiteralPath (Join-Path $root 'logo.ico') -Destination (Join-Path $OutputDir 'logo.ico')
 Copy-Item -LiteralPath (Join-Path $root 'logo.png') -Destination (Join-Path $OutputDir 'logo.png')
 $portableReadme = Join-Path $desktopDir 'portable-README.txt'
