@@ -1,0 +1,1 @@
+Microsoft.Web.WebView2 1.0.4443.33 (net462 assemblies + win-x64 native loader)

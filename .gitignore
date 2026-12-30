@@ -1,0 +1,30 @@
+# Local runtime data and secrets (never commit)
+**/data/
+**/secrets.dat
+**/secrets.dat.tmp
+**/.write-test-*
+*.log
+
+# Generated builds (attach portable zip to GitHub Releases instead)
+.build/
+portable/
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# Android / Gradle local output
+mobile/android/.gradle/
+mobile/android/build/
+mobile/android/app/build/
+mobile/android/local.properties
+mobile/android/app/src/main/assets/www/
+mobile/android/.idea/
+*.iml
+
+# Editors and OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.swp
