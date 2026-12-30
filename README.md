@@ -1,119 +1,150 @@
 # API Checker
 
-ابزار سبک و محلی برای کار با APIهای سازگار با OpenAI: مدیریت چند پروفایل ارائه‌دهنده، گرفتن و تست دسته‌جمعی مدل‌ها، فیلتر و مرتب‌سازی نتیجه‌ها و چت آزمایشی با هر مدل.
+**English** · [فارسی](README.fa.md)
 
-**مخزن:** <https://github.com/roy2418/api-checker> · **نسخه‌ها:** <https://github.com/roy2418/api-checker/releases> · **مسائل:** <https://github.com/roy2418/api-checker/issues> · ساخته‌شده توسط [roy2418](https://github.com/roy2418)
+[Repository](https://github.com/roy2418/api-checker) · [Releases](https://github.com/roy2418/api-checker/releases) · [Issues](https://github.com/roy2418/api-checker/issues)
 
-## نسخه وب
+API Checker is a lightweight, local-first workbench for OpenAI-compatible APIs. Manage multiple provider profiles, fetch models, run controlled batch checks with concurrency and timeouts, filter and sort the results, and try any model in a small test chat — before adding it to your agent.
 
-فایل اصلی: [`index.html`](index.html) در کنار [`logo.png`](logo.png).
+> 🚀 **Published now:** the repository is live at [roy2418/api-checker](https://github.com/roy2418/api-checker) and release **[v1.1.0](https://github.com/roy2418/api-checker/releases/tag/v1.1.0)** is available on GitHub.
 
-- کافی است `index.html` را با Chrome یا Edge باز کنی. سرور، نصب یا build لازم نیست.
-- زبان پیش‌فرض **English** است و از منوی `Language` در نوار بالا می‌شود به فارسی رفت. با تغییر زبان، جهت صفحه و متن‌های UI همان لحظه عوض می‌شوند.
-- تم پیش‌فرض **System** است و از منوی `Theme` می‌شود روی Dark یا Light قفل کرد. در حالت System، تغییر تم ویندوز به‌صورت زنده دنبال می‌شود.
-- منوهای Language، Theme و انتخاب پروفایل همگی dropdown سفارشی با ظاهر یکسان (رنگ، border، سایه، فونت، فاصله و انیمیشن مشترک) هستند؛ با ماوس یا کیبورد (Arrowها، Home/End، Enter/Space و Escape) کار می‌کنند.
-- زیر فیلد Base URL دکمه **Detect from site / تشخیص از آدرس سایت** هست: آدرس سایت یا لینک ورود را وارد می‌کنی، مسیرهای اضافه مثل `/login` یا `/dashboard` حذف می‌شوند و گزینه‌هایی مثل `https://api.<domain>/v1` (دقیقاً تا `/v1`) پیشنهاد می‌شود. هر پیشنهاد دکمه «استفاده» و «استفاده و تست» دارد و ورود دستی Base URL هم ممکن است.
-- بخش **About / درباره** در فوتر، سازنده `roy2418` و لینک‌های مخزن، Releases و Issues را نشان می‌دهد.
-- Provider Name، Base URL، API Key و Model ID به‌صورت پیش‌فرض خالی‌اند و فقط placeholder دارند.
-- دکمه‌های `Fetch Models` و `Test All` به ترتیب از `/models` و `/chat/completions` استفاده می‌کنند. Base URL معمولاً باید با `/v1` تمام شود.
-- پروفایل‌ها، لیست مدل‌ها و تنظیمات در `localStorage` همان مرورگر می‌مانند. گفتگوها و نتیجه‌های تست فقط تا بستن تب در حافظه می‌مانند.
-- **حالت امن:** کلید API از `localStorage` حذف می‌شود و فقط تا بستن تب در حافظه می‌ماند.
-- اگر مرورگر درخواست مستقیم را با CORS رد کرد، در تنظیمات `Proxy URL` یک پراکسی محلی وارد کن.
-- لوگوی برنامه از `logo.png` شفاف خوانده می‌شود؛ همان فایل برای favicon هم استفاده می‌شود. پس `index.html` و `logo.png` را کنار هم نگه دار.
-- با تغییر نام برنامه، کلید ذخیره‌سازی محلی هم به `api-checker:v1` تغییر کرده است؛ اگر از نسخه قبلی پروفایل ذخیره‌شده داشتی، باید دوباره واردش کنی.
+## 🎬 Demo
 
-## نسخه پرتابل ویندوز (x64)
+![Animated tour of API Checker: main UI, unified dropdowns, Base URL helper, About dialog and themes](assets/demo.gif)
 
-خروجی آماده: [`portable/API Checker`](portable/API%20Checker) و فایل فشرده [`portable/API Checker-portable-win-x64.zip`](portable/API%20Checker-portable-win-x64.zip).
+*A real capture of the app using a local demo API. The API key shown in the capture is a dummy value.*
 
-پوشه را از zip خارج کن و `API Checker.exe` را اجرا کن. نصب‌کننده ندارد و نیازی به دسترسی Administrator نیست.
+## 📸 Screenshots
 
-### پیش‌نیازهای دقیق
-- **سیستم‌عامل:** Windows 10 نسخه 1809 (Build 17763) یا جدیدتر، یا Windows 11 — هر دو **x64**.
-- **WebView2 Runtime:** Microsoft Edge WebView2 Runtime (Evergreen، x64). روی Windows 11 از قبل نصب است و روی بیشتر سیستم‌های Windows 10 هم موجود است. اگر نصب نباشد، خود برنامه هنگام شروع پیام دقیق می‌دهد و با انتخاب Yes صفحه رسمی دانلود مایکروسافت را باز می‌کند:
-  <https://developer.microsoft.com/microsoft-edge/webview2/>
-- **.NET Framework:** نسخه 4.6.2 یا جدیدتر. روی Windows 10 (از 1607 به بعد) و Windows 11 به‌صورت پیش‌فرض موجود است؛ برنامه با reference assemblyهای 4.6.2 کامپایل شده تا به نسخه 4.8 وابسته نباشد.
-- Runtimeهای Visual C++ جداگانه لازم نیستند؛ `WebView2Loader.dll` و DLLهای SDK کنار exe هستند.
+| Main UI — Light | Unified profile dropdown |
+| --- | --- |
+| ![API Checker main UI in light theme](assets/screenshot-main.png) | ![Profile dropdown styled like Language and Theme](assets/screenshot-dropdowns.png) |
+| **Base URL helper** | **About dialog** |
+| ![Base URL helper suggesting clean API URLs](assets/screenshot-base-url-helper.png) | ![About API Checker dialog with roy2418 links](assets/screenshot-about.png) |
+| **Theme menu — System** | **Dark theme** |
+| ![Theme dropdown with System selected](assets/screenshot-theme-menu.png) | ![API Checker main UI in dark theme](assets/screenshot-dark.png) |
 
-### تفاوت‌ها و رفتار نسخه پرتابل
-- درخواست‌های API از طریق پل بومی برنامه (`HttpClient` در .NET) انجام می‌شوند؛ بنابراین **CORS مرورگر دور زده می‌شود** و نیازی به Proxy URL نیست (پشتیبانی اختیاری Proxy سر جایش است).
-- کلید API با **DPAPI ویندوز** برای کاربر فعلی رمزنگاری می‌شود و در `data/secrets.dat` قرار می‌گیرد؛ در `localStorage` نوشته نمی‌شود. با روشن‌کردن Safe mode این فایل پاک می‌شود و کلید فقط در حافظه می‌ماند.
-- چون رمزنگاری DPAPI به کاربر ویندوز وابسته است، اگر پوشه را به ویندوز یا کاربر دیگری ببری باید کلیدها را دوباره وارد کنی.
-- داده‌ها کنار exe در پوشه `data` ذخیره می‌شوند. اگر پوشه فقط‌خواندنی باشد (مثل Program Files)، داده‌ها به `%LOCALAPPDATA%\API Checker` منتقل می‌شوند.
-- آیکون پنجره و exe از `logo.ico` می‌آید که از `logo.png` ساخته شده است. `app/` داخل پوشه پرتابل همان نسخه وب را نگه می‌دارد.
-- اگر WebView2 Runtime نصب نباشد، پیام شروع کار نام نسخه موردنیاز، معماری x64، سیستم‌عامل‌های پشتیبانی‌شده و لینک دانلود رسمی را نشان می‌دهد.
+**Persian / RTL layout**
 
-### کاهش مصرف رم
-- در میزبان WebView2، سرویس‌های پس‌زمینه غیرلازم مثل background networking، component update، sync و default apps غیرفعال شده‌اند.
-- Autofill، ذخیره خودکار رمز و swipe navigation در WebView2 خاموش‌اند.
-- `HttpRequestMessage` و `HttpResponseMessage` بلافاصله Dispose می‌شوند؛ درخواست‌های لغوشده از دیکشنری درخواست‌های در جریان حذف و CancellationTokenSource آن‌ها آزاد می‌شود.
-- در JavaScript، با حذف پروفایل یا مدل، نتیجه‌های تست و تاریخچه چت همان مورد پاک می‌شود؛ درخواست‌های در جریان لغو می‌شوند و نتیجه‌ها یا گفتگوهای بیمصرف نگه داشته نمی‌شوند.
-- هنگام بستن پنجره، WebView2، HttpClient و همه درخواست‌های معلق آزاد می‌شوند.
+![API Checker main UI in Persian with RTL layout](assets/screenshot-main-fa.png)
 
-### ساخت مجدد نسخه پرتابل
-پیش‌نیاز ساخت: ویندوز x64، `csc.exe` موجود در .NET Framework (روی Windows 10/11 هست) و PowerShell. Rust/Tauri یا Node یا اینترنت لازم نیست؛ همه SDK و reference assemblyهای لازم در `desktop/vendor/` هستند.
+*All screenshots and the GIF are real captures of this repository's UI with demo data from a local mock API. They live in [`assets/`](assets/).*
+
+## ✨ Key features
+
+- **Provider profiles:** save and switch between multiple provider profiles (`Provider Name`, `Base URL`, `API Key`, optional `Proxy URL`) in `localStorage`; show/hide the API key.
+- **Model discovery and manual editing:** fetch models from `/models`, add a model by hand, edit an ID, bulk-edit the whole list, or remove models.
+- **Controlled Test All:** checks every model with configurable concurrency (1–10) and per-model timeout (5–120 seconds). Live statuses show checking (animated), active with response time in ms, rate-limited (429, orange), and error/inactive with a short code or explanation.
+- **Find the signal:** filter All / Active / Errors, sort active models first and fastest first, and copy the active model IDs with one click.
+- **Test chat:** click a model to open a compact chat window, send messages, keep context across turns, stop a slow response, clear the chat, and see real errors (including 429 and CORS guidance).
+- **Base URL helper:** not sure which Base URL to use? Paste a website or login link under Base URL → **Detect from site**. The helper strips paths such as `/login` or `/dashboard`, normalizes the protocol, suggests clean URLs (typically `https://api.<domain>/v1`), and lets you apply, test, or enter a Base URL manually.
+- **Clean, consistent dropdowns:** profile, Language, and Theme menus share the same styling — border, shadow, typography, spacing, selection mark, and opening animation. They work with mouse and keyboard (Arrow keys, Home/End, Enter/Space, Escape, click outside).
+- **Languages:** English (default) and Persian, with instant direction switching (LTR/RTL) and localized UI, dialogs, alerts, and chat messages.
+- **Themes:** System (default, follows the OS live), Dark, and Light.
+- **About dialog:** author `roy2418` with links to the repository, releases, and issues.
+- **Local and private by design:** chats and test results are kept in memory for the current tab only; profile data stays in your browser/app storage.
+
+## 📦 Download and run (Windows 10/11, x64)
+
+**Direct download — release v1.1.0:**
+
+[⬇️ API.Checker-portable-win-x64.zip](https://github.com/roy2418/api-checker/releases/download/v1.1.0/API.Checker-portable-win-x64.zip)
+
+Or browse the [Releases page](https://github.com/roy2418/api-checker/releases) for this and future versions.
+
+1. Download the zip from the release.
+2. Extract the folder to any location you can write to (for example `D:\Tools\API Checker`).
+3. Run **`API Checker.exe`**. No installer and no Administrator rights are needed.
+
+### Requirements
+
+| Requirement | Details |
+| --- | --- |
+| Windows | 64-bit Windows 10 version 1809 (build 17763) or newer, or Windows 11 x64 |
+| WebView2 Runtime | Microsoft Edge WebView2 Runtime (Evergreen, x64). Windows 11 includes it, and most Windows 10 PCs already have it. If it is missing, the app shows a precise message and can open Microsoft's official download page: <https://developer.microsoft.com/microsoft-edge/webview2/> |
+| .NET Framework | 4.6.2 or newer. It is included with supported Windows 10/11 versions; the app is compiled against 4.6.2 reference assemblies. |
+| Network | Required only for calling your API provider. The UI itself works offline. |
+
+**Portable behaviour:** API requests go through the app's native `HttpClient` bridge, so browser CORS does not block them. API keys are encrypted with Windows DPAPI for the current Windows user (`data/secrets.dat`) and are not written to `localStorage`. Safe mode deletes that file and keeps keys in memory only. Data lives next to the exe in `data/`; if the folder is read-only, `%LOCALAPPDATA%\API Checker` is used. DPAPI keys must be re-entered if you move the folder to another Windows user or PC.
+
+## 🌐 Web version
+
+The web version is the repository's [`index.html`](index.html) together with [`logo.png`](logo.png). Open `index.html` in Chrome or Edge — no server or build step is required. You can also use it from any static web host.
+
+**GitHub Pages status:** Pages is **not enabled yet** (checked while preparing these docs). Everything needed is already in the repository root, so no extra files are required. To publish the web version:
+
+1. Open the repository on GitHub → **Settings → Pages**.
+2. Under **Build and deployment**, choose **Deploy from a branch**.
+3. Select branch **`main`**, folder **`/ (root)`**, and click **Save**.
+4. The web app will be available at <https://roy2418.github.io/api-checker/> once deployment finishes.
+
+> The web version stores profiles/settings in the browser's `localStorage` and calls APIs directly from your browser, so CORS rules apply. Use **Proxy URL** in settings if a provider blocks browser requests. Local files opened with `file://` and the Pages site have separate browser storage.
+
+## 🧭 Base URL helper
+
+1. In the Provider card, click **Detect from site** under the Base URL field.
+2. Paste a site address or login link, for example `https://app.example.com/login`.
+3. The helper normalizes the input and suggests clean bases such as `https://api.example.com/v1`, `https://app.example.com/v1`, `https://example.com/v1`, and `https://example.com/api/v1` (exactly up to `/v1`).
+4. Use **Use** to fill the field, **Use & test** to fill it and fetch `/models`, or type a Base URL manually.
+
+For local servers, addresses like `127.0.0.1:8787/login` become `http://127.0.0.1:8787/v1` and `http://127.0.0.1:8787/api/v1`.
+
+## 📱 Android (scaffold, APK not built yet)
+
+An Android WebView wrapper project lives in [`mobile/android`](mobile/android) with setup notes in [`mobile/README.md`](mobile/README.md). It targets `minSdk 21` (Android 5.0) and `targetSdk 35`; Gradle copies the root `index.html` and `logo.png` into the APK assets automatically.
+
+Important differences from the Windows portable build:
+
+- **No Windows DPAPI on Android.** API keys stay in WebView `localStorage` in plain text unless Safe mode is on. There is no Android Keystore integration yet.
+- **CORS still applies.** Requests come from the WebView's `file://` origin, so a provider must allow CORS or you need a local **Proxy URL** (unlike the Windows build's native HTTP bridge).
+- **Modern WebView required.** The app installs on API 21, but an old stock Android 5 WebView may not run the modern JavaScript. Update Android System WebView or use a newer device.
+- **No APK is attached to v1.1.0.** Build it with Android Studio (Ladybug or newer) or `gradlew.bat assembleDebug` from `mobile/android`; release signing is up to you.
+
+## 🔐 Security and privacy
+
+- Profiles, model lists, and settings are stored in the current browser's `localStorage` (or WebView app data). Chats and test results are never saved to disk.
+- In the web and Android versions, keys are stored in plain text in `localStorage` unless **Safe mode** is enabled. On a shared computer, turn Safe mode on.
+- The Windows portable build encrypts keys with DPAPI for the current user and keeps them out of `localStorage`.
+- User/model text is always rendered as escaped text, not HTML.
+- Use **Proxy URL** only with a local or fully trusted proxy — your API key travels through it.
+- Never commit `secrets.dat`, a `data/` folder, logs, or `.apk`/keystore files. They are covered by [`.gitignore`](.gitignore).
+
+## 🛠️ Build from source
+
+**Windows portable** (Windows x64, .NET Framework `csc.exe`, PowerShell; no Rust/Tauri or Node required):
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\desktop\build.ps1
 ```
 
-این دستور:
-1. `index.html` و `logo.png` را داخل `portable/API Checker/app/` کپی می‌کند.
-2. `desktop/Program.cs` را با `csc.exe` و reference assemblyهای .NET Framework 4.6.2 به `API Checker.exe` کامپایل می‌کند.
-3. DLLهای WebView2 از `desktop/vendor/`، آیکون و راهنما را کنار exe می‌گذارد.
-4. فایل `portable/API Checker-portable-win-x64.zip` را می‌سازد.
+The script copies the web app into `portable/API Checker/app/`, compiles `desktop/Program.cs` against the vendored .NET Framework 4.6.2 reference assemblies, places the WebView2 files and icon next to `API Checker.exe`, and creates `portable/API Checker-portable-win-x64.zip`.
 
-گزینه‌ها: `-OutputDir <path>` برای مقصد دلخواه، `-SkipZip` برای نساختن zip، `-DebugPort` برای ساخت نسخه توسعه با پورت دیباگ ۹۳۳۴ (فقط برای تست).
+**Android scaffold:** open `mobile/android` in Android Studio, or run `.\gradlew.bat assembleDebug` there (JDK 17, Android SDK Platform 35). See [`mobile/README.md`](mobile/README.md).
 
-### ساختار پروژه
+**Web:** edit `index.html` and `logo.png` directly. The page is a single self-contained HTML file plus the local logo asset.
+
+### Project layout
+
 ```text
-index.html                          نسخه وب تک‌فایلی (به‌همراه logo.png)
-logo.png                            لوگوی اصلی شفاف (بدون کادر سفید در UI)
-logo.ico                            آیکون ویندوزی ساخته‌شده از logo.png
-README.md
-GITHUB_UPLOAD.md                    راهنمای قدم‌به‌قدم آپلود به GitHub
-.gitignore / .gitattributes
-.github/workflows/windows-build.yml ساخت خودکار zip پرتابل در GitHub Actions
-desktop/
-  Program.cs                        میزبان WebView2 + پل HTTP + خزانه DPAPI
-  app.manifest                      DPI، سازگاری Windows 10/11 و asInvoker
-  build.ps1                         اسکریپت ساخت نسخه پرتابل
-  portable-README.txt               راهنمای داخل zip
-  vendor/                           WebView2 SDK 1.0.4443.33 + لایسنس‌ها
-    net462/                         reference assemblyهای .NET Framework 4.6.2 (فقط برای build)
-mobile/
-  README.md                         راهنمای ساخت APK و محدودیت‌های اندروید
-  android/                          پروژه WebView اندروید (minSdk 21 / API 21+)
-portable/
-  API Checker/                      خروجی اجرایی (exe، DLLها، app/، آیکون، راهنما)
-  API Checker-portable-win-x64.zip
+index.html                    Web app (plus logo.png)
+logo.png / logo.ico           Transparent brand logo and Windows icon
+README.md / README.fa.md      English and Persian documentation
+GITHUB_UPLOAD.md              Upload, release and Pages guide
+assets/                       Demo GIF and real UI screenshots
+desktop/                      WebView2 host, DPAPI bridge and Windows build script
+mobile/                       Android WebView scaffold and build notes
+portable/                     Generated portable build (git-ignored; use Releases)
+.github/workflows/            Automatic Windows portable build
 ```
 
-## نسخه موبایل اندروید (پروژه آماده ساخت)
+## 💬 Contributing and issues
 
-یک پوسته WebView سبک در [`mobile/android`](mobile/android) اضافه شده است:
+Contributions and feedback are welcome. Open an [issue](https://github.com/roy2418/api-checker/issues) for a bug report or idea, or send a pull request against `main`.
 
-- `minSdk 21` (Android 5.0) و `targetSdk 35`؛ بسته `com.roy2418.apichecker`.
-- رابط کاربری همان `index.html` و `logo.png` ریشه است و تسک Gradle به نام `syncWebAssets` قبل از build آن‌ها را داخل assets کپی می‌کند.
-- APK در این محیط ساخته نشده (Java/Android SDK نصب نبود)؛ ساخت با Android Studio Ladybug+ یا دستور `.\gradlew.bat assembleDebug` از داخل `mobile/android` انجام می‌شود.
-- **محدودیت‌ها:** در اندروید DPAPI ویندوز وجود ندارد؛ کلید API در `localStorage` وب‌ویو (متن ساده) می‌ماند مگر حالت امن روشن باشد. درخواست‌ها از WebView با مبدأ `file://` ارسال می‌شوند، پس **CORS همچنان اعمال می‌شود** و در صورت نیاز باید Proxy URL محلی بدهی. همچنین WebView سیستم باید به‌روز باشد؛ WebView خیلی قدیمی روی Android 5 ممکن است جاوااسکریپت مدرن برنامه را اجرا نکند.
+- Keep the app dependency-free and single-file on the web side.
+- If you change UI text, update both English and Persian strings and test both directions.
+- If you change the web UI, check the Windows portable build too (`desktop/build.ps1` copies the root web files).
+- Never attach API keys, tokens, or personal data to an issue or screenshot.
+- Screenshots and the demo GIF live in `assets/`; refresh them after major UI changes.
 
-جزئیات کامل و دستور ساخت APK در [`mobile/README.md`](mobile/README.md) آمده است.
-
-## آماده‌سازی GitHub
-
-- `.gitignore` شامل `secrets.dat`، پوشه‌های `data/`، `portable/`، `.build/`، خروجی‌های Gradle/Android، فایل‌های `.apk`/`.aab`/keystore و فایل‌های موقت است؛ پس هیچ کلید یا خروجی build به‌اشتباه commit نمی‌شود.
-- `.github/workflows/windows-build.yml` در هر push روی `main` یا اجرای دستی، zip پرتابل را روی `windows-latest` می‌سازد و به‌عنوان Artifact در Actions قرار می‌دهد.
-- راهنمای کامل commit، push، ساخت Release و فعال‌سازی GitHub Pages در [`GITHUB_UPLOAD.md`](GITHUB_UPLOAD.md) است.
-
-**نکته مهم:** خروجی‌های `portable/` عمداً در Git نیستند؛ فایل zip را از بخش **Releases** مخزن آپلود کن تا کاربران بدون build به آن دسترسی داشته باشند.
-
-### چرا WebView2 به‌جای Tauri؟
-هر دو گزینه مناسب‌اند. Tauri 2 پوسته Rust و toolchain جداگانه دارد؛ این پروژه برای اینکه بدون نصب toolchain سنگین و به‌صورت آفلاین قابل build باشد، از یک میزبان WebView2 کوچک با C#/.NET Framework استفاده می‌کند. اگر بعداً Tauri خواستی، همان `app/` و پل پیام‌ها قابل انتقال‌اند: در Tauri معادل `postMessage` دستورهای `invoke` هستند و همان سه قابلیت (HTTP بومی، ذخیره امن کلید با Credential Manager/DPAPI، نگاشت فایل‌های محلی) باید در لایه Rust پیاده شود.
-
-### امنیت
-- حالت امن در هر دو نسخه از ذخیره‌شدن کلید جلوگیری می‌کند.
-- در نسخه وب، کلید در `localStorage` و به‌صورت متن ساده است؛ برای دستگاه مشترک از حالت امن استفاده کن.
-- در نسخه پرتابل، کلیدها با DPAPI کاربر فعلی رمز می‌شوند و در `localStorage` نوشته نمی‌شوند.
-- گفتگوها هیچ‌وقت روی دیسک ذخیره نمی‌شوند. محتوای پیام‌ها و پاسخ مدل‌ها همیشه به‌صورت متن امن (escape‌شده) نمایش داده می‌شود.
-- `Proxy URL` را فقط به پراکسی محلی یا کاملاً مورد اعتماد بده؛ کلید API از همان مسیر ارسال می‌شود.
+If API Checker is useful to you, a ⭐ on the [repository](https://github.com/roy2418/api-checker) is appreciated.
