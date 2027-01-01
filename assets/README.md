@@ -16,6 +16,8 @@ Real captures of the API Checker web UI using a local mock API and demo data. No
 
 The screenshots are 1440×1000 PNGs. Both `demo-en.gif` and `demo-fa.gif` are 960×667, 6 frames, looping.
 
+Provider logos live in `assets/providers/`. The bundled `google-ai-studio.svg` is the Gemini logo used in the preset dropdown, selected-provider trigger, and About provider list. Future providers can point their `logo` field at a local `assets/providers/...` file (preferred) or an HTTPS URL; missing or failed images fall back to initials.
+
 ## How the app uses these files
 
 The About dialog includes an `<img id="aboutDemoGif">` preview. Its source is chosen by the selected UI language:

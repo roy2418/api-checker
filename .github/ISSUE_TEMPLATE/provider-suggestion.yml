@@ -1,0 +1,81 @@
+name: Suggest a free provider
+description: Propose a new free-tier provider for providers.json
+title: "[Provider] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping expand the API Checker provider list! Please provide enough detail to verify the endpoint and free tier before it is added to `providers.json`.
+  - type: input
+    id: provider-name
+    attributes:
+      label: Provider name
+      placeholder: Example AI Studio
+    validations:
+      required: true
+  - type: input
+    id: website
+    attributes:
+      label: Website or API documentation
+      placeholder: https://example.com/docs
+    validations:
+      required: true
+  - type: dropdown
+    id: provider-type
+    attributes:
+      label: API type
+      options:
+        - OpenAI-compatible
+        - Gemini native
+        - Other / not sure
+    validations:
+      required: true
+  - type: input
+    id: base-url
+    attributes:
+      label: Base URL
+      description: The API base URL, usually ending in /v1 or /v1beta.
+      placeholder: https://api.example.com/v1
+    validations:
+      required: true
+  - type: input
+    id: free-tier
+    attributes:
+      label: Free tier details
+      description: Limits such as requests per minute/day, model restrictions, and whether a credit card is required.
+      placeholder: e.g. 15 requests/min, 1500 requests/day, no card required
+    validations:
+      required: true
+  - type: input
+    id: default-delay
+    attributes:
+      label: Suggested defaultDelayMs
+      description: Minimum spacing in milliseconds between test requests for this provider.
+      placeholder: "500"
+    validations:
+      required: true
+  - type: input
+    id: key-prefix
+    attributes:
+      label: API key prefix (optional)
+      placeholder: e.g. AIza or sk-
+  - type: input
+    id: logo
+    attributes:
+      label: Logo (optional)
+      description: Prefer a local `assets/providers/<id>.svg` or PNG file in this repository. A direct HTTPS logo URL is fine, but the app will fall back to initials if it cannot load.
+      placeholder: assets/providers/example.svg
+  - type: textarea
+    id: notes
+    attributes:
+      label: Additional notes
+      description: Authentication header, model listing endpoint, rate-limit headers, or anything else needed to add this provider safely.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I have checked the official documentation and this provider has a usable free tier.
+          required: true
+        - label: I am not including an API key, token, or personal data in this issue.
+          required: true

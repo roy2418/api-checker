@@ -59,7 +59,8 @@ namespace ApiCheckerPortable
             BackColor = Color.FromArgb(243, 245, 251);
             try
             {
-                string iconPath = Path.Combine(baseDir, "logo.ico");
+                string iconPath = Path.Combine(baseDir, "brand", "logo.ico");
+                if (!File.Exists(iconPath)) iconPath = Path.Combine(baseDir, "logo.ico");
                 if (File.Exists(iconPath)) Icon = new Icon(iconPath);
                 else Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
             }

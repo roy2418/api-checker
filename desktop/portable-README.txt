@@ -18,6 +18,10 @@ What it does
 API Checker is a lightweight OpenAI-compatible API workbench:
 multiple provider profiles, fetch models from /models, controlled batch testing
 of all models (concurrency + timeout), quick filters/sorting, and a test chat.
+The Preset provider menu currently has a native Google AI Studio (Gemini) mode
+(API key only) and the OpenAI-compatible (custom) fallback. The provider list
+comes from providers.json (Update Providers) with a built-in offline fallback.
+Test All uses a controlled queue, Auto Retry, and a manual Retry Queued button.
 
 Portable-specific behavior
 --------------------------
@@ -33,7 +37,7 @@ Portable-specific behavior
   Re-enter keys after moving the folder to another computer/user.
 - Default language is English; default theme is System. Use the Language and
   Theme dropdowns in the top bar.
-- The window and executable icon comes from logo.ico (derived from logo.png).
+- The window and executable icon comes from brand\logo.ico (derived from brand\logo.png).
   The web UI and favicon use app\logo.png.
 - Chats are never saved to disk.
 
@@ -52,14 +56,23 @@ API Checker.exe
 Microsoft.Web.WebView2.Core.dll
 Microsoft.Web.WebView2.WinForms.dll
 WebView2Loader.dll
-logo.ico
-logo.png
-app\index.html
-app\logo.png
 README.txt
-WebView2-LICENSE.txt
-WebView2-NOTICE.txt
-WebView2-VERSION.txt
+app\
+  index.html
+  logo.png
+  assets\demo-en.gif
+  assets\demo-fa.gif
+  assets\providers\google-ai-studio.svg
+brand\
+  logo.ico
+  logo.png
+licenses\
+  WebView2-LICENSE.txt
+  WebView2-NOTICE.txt
+  WebView2-VERSION.txt
+
+The "data" folder is created beside the exe on first run (DPAPI secrets.dat and
+the WebView2 profile). It is intentionally not included in the zip.
 
 Rebuild from the project root:
   powershell -NoProfile -ExecutionPolicy Bypass -File .\desktop\build.ps1

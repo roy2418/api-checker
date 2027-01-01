@@ -8,6 +8,8 @@ on:
       - 'index.html'
       - 'logo.png'
       - 'logo.ico'
+      - 'assets/demo-en.gif'
+      - 'assets/demo-fa.gif'
       - 'desktop/**'
       - '.github/workflows/windows-build.yml'
 
@@ -29,5 +31,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: API-Checker-portable-win-x64
-          path: portable/API Checker-portable-win-x64.zip
+          path: portable/API.Checker-portable-win-x64.zip
           if-no-files-found: error

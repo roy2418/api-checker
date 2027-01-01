@@ -1,6 +1,7 @@
 API Checker — Web bundle
 ========================
 
+Extract the archive; everything is inside the API.Checker-web folder.
 Open index.html in a modern browser (Chrome, Edge, Firefox or Safari). No server or install is needed.
 Keep this README.txt, logo.png, logo.ico and the assets/ folder next to index.html.
 
@@ -14,11 +15,20 @@ logo.png              Brand logo and favicon
 logo.ico              Windows icon (for shortcuts)
 assets/demo-en.gif    English demo GIF
 assets/demo-fa.gif    Persian demo GIF
+assets/providers/     Bundled provider logos (fallback-safe)
 README.txt            This file
 
 Notes
 -----
 - Profiles, model lists and settings are stored in this browser's localStorage.
+- The Preset provider menu includes Google AI Studio (Gemini) with the native
+  generativelanguage.googleapis.com endpoint (enter only an API key), plus
+  the OpenAI-compatible (custom) fallback. "Update Providers" fetches the live
+  list from providers.json in the GitHub repo and falls back to the built-in
+  list when offline. Missing logos fall back to provider initials.
+- Test All runs through a controlled queue (concurrency + provider delay).
+  Auto Retry handles 429/503 and network/timeout failures; Retry Queued is the
+  manual retry for queued models.
 - Chats and test results stay in memory until you close the tab.
 - API requests go directly from your browser to the provider, so CORS rules apply.
   If a provider blocks browser requests, enter a local Proxy URL in settings.

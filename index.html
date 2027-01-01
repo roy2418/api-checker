@@ -901,6 +901,191 @@ html[dir="rtl"] .dropdown-menu {
   margin-top: 4px;
 }
 
+.preset-provider-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 9px 0 6px;
+}
+
+.provider-logo-slot {
+  display: inline-flex;
+  flex: none;
+}
+
+.provider-logo {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  flex: none;
+  overflow: hidden;
+  color: var(--text-2);
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.provider-logo--md {
+  width: 34px;
+  height: 34px;
+  font-size: 11px;
+}
+
+.provider-logo-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.provider-logo-fallback {
+  display: none;
+}
+
+.provider-logo.is-fallback {
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--surface-2);
+}
+
+.provider-logo--md.is-fallback {
+  border-radius: 10px;
+}
+
+.provider-logo.is-fallback .provider-logo-fallback {
+  display: grid;
+  place-items: center;
+}
+
+.provider-logo.is-fallback .provider-logo-img {
+  display: none;
+}
+
+.provider-logo--icon {
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--surface-2);
+  color: var(--accent);
+}
+
+.providers-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: -2px 0 8px;
+}
+
+.providers-toolbar .helper-link {
+  margin: 0;
+}
+
+.providers-status {
+  color: var(--text-3);
+  font-size: 9.8px;
+  line-height: 1.5;
+  text-align: end;
+}
+
+.providers-status[data-state="failed"] {
+  color: var(--red-strong);
+}
+
+.providers-status[data-state="remote"] {
+  color: var(--green-strong);
+}
+
+.preset-option {
+  gap: 10px;
+}
+
+.preset-option .provider-logo {
+  margin-top: 1px;
+}
+
+.preset-trigger {
+  width: 100%;
+  height: 40px;
+  justify-content: space-between;
+  padding-inline: 12px 9px;
+  border-radius: 11px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 11.5px;
+  font-weight: 650;
+}
+
+.preset-trigger .pref-value {
+  flex: 1;
+  max-width: 100%;
+  min-width: 0;
+  text-align: start;
+}
+
+.preset-trigger:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.preset-menu {
+  inset-inline: 0;
+  width: 100%;
+  min-width: 0;
+  max-height: 300px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scroll-thumb) transparent;
+}
+
+.preset-option {
+  align-items: flex-start;
+  min-height: 48px;
+}
+
+.preset-option-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.preset-option-copy small {
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 9.2px;
+  font-weight: 500;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.preset-option[aria-checked="true"] small {
+  color: var(--accent-ink);
+}
+
+.preset-option .dropdown-check {
+  flex: none;
+  margin-top: 3px;
+}
+
+.preset-fixed-note {
+  margin: 0 0 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--accent-border);
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-size: 10.5px;
+  line-height: 1.75;
+}
+
+.preset-provider-block + .endpoint-preview,
+.preset-fixed-note + .endpoint-preview {
+  margin-top: 4px;
+}
+
 .endpoint-preview {
   margin: -5px 0 12px;
   min-height: 16px;
@@ -1225,6 +1410,48 @@ html[dir="rtl"] .dropdown-menu {
 .settings-grid .hint {
   font-size: 9.8px;
   line-height: 1.55;
+}
+
+.retry-switch {
+  margin-top: 10px;
+  margin-bottom: 7px;
+}
+
+.retry-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 9px 10px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--surface-2);
+}
+
+.retry-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.retry-title {
+  color: var(--text);
+  font-size: 10.8px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.retry-copy .hint {
+  margin: 0;
+  font-size: 9.6px;
+  line-height: 1.6;
+}
+
+.retry-box .btn {
+  flex: none;
 }
 
 .mini-chip {
@@ -2131,6 +2358,18 @@ html[dir="rtl"] .dropdown-menu {
   color: var(--orange-strong);
 }
 
+.status-badge--auth_error {
+  border-color: var(--red-border);
+  background: var(--red-soft);
+  color: var(--red-strong);
+}
+
+.status-badge--network {
+  border-color: var(--blue-border);
+  background: var(--blue-soft);
+  color: var(--blue-strong);
+}
+
 .status-badge--error {
   border-color: var(--red-border);
   background: var(--red-soft);
@@ -2162,6 +2401,14 @@ html[dir="rtl"] .dropdown-menu {
 
 .model-row[data-status="rate_limited"] .status-detail {
   color: var(--orange-strong);
+}
+
+.model-row[data-status="auth_error"] .status-detail {
+  color: var(--red-strong);
+}
+
+.model-row[data-status="network"] .status-detail {
+  color: var(--blue-strong);
 }
 
 .model-row[data-status="error"] .status-detail {
@@ -2787,6 +3034,18 @@ dialog.modal[open] {
   padding-top: 4px;
 }
 
+.url-results-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.url-results-head .hint {
+  margin: 0;
+}
+
 .url-suggestions {
   display: flex;
   flex-direction: column;
@@ -2838,6 +3097,31 @@ dialog.modal[open] {
   font-size: 10.8px;
   line-height: 1.65;
   overflow-wrap: anywhere;
+}
+
+.url-probe-status {
+  margin: 0;
+  color: var(--text-3);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.url-probe-status[data-state="checking"] {
+  color: var(--text-2);
+}
+
+.url-probe-status[data-state="ok"] {
+  color: var(--green-strong);
+}
+
+.url-probe-status[data-state="network"] {
+  color: var(--orange-strong);
+}
+
+.url-probe-status[data-state="error"] {
+  color: var(--red-strong);
 }
 
 .url-suggestion-actions {
@@ -3010,6 +3294,60 @@ dialog.modal[open] {
   font-size: 10px;
   line-height: 1.6;
   overflow-wrap: anywhere;
+}
+
+.about-providers {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.about-providers-title {
+  color: var(--text-2);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.about-providers-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.about-provider-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 9px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--surface-2);
+}
+
+.about-provider-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.about-provider-name {
+  color: var(--text);
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.about-provider-copy small,
+.about-providers-empty {
+  color: var(--text-3);
+  font-size: 9.8px;
+  line-height: 1.6;
+}
+
+.about-providers-empty {
+  margin: 0;
 }
 
 .about-note {
@@ -3667,11 +4005,27 @@ html[data-theme="dark"] .toast {
             <input class="input" id="providerName" type="text" placeholder="e.g. OpenAI — personal" data-i18n-placeholder="field.providerNamePlaceholder" autocomplete="off" maxlength="80">
           </label>
 
-          <label class="field" for="baseUrl">
+          <label class="field" id="baseUrlField" for="baseUrl">
             <span class="field-label" data-i18n="field.baseUrl">Base URL</span>
             <input class="input ltr" id="baseUrl" type="url" placeholder="https://api.openai.com/v1" data-i18n-placeholder="field.baseUrlPlaceholder" autocomplete="off" spellcheck="false" inputmode="url">
           </label>
           <button type="button" class="helper-link" id="detectBaseUrlBtn"><span data-icon="sparkles" data-size="14"></span><span data-i18n="baseUrl.detect">Detect from site</span></button>
+          <div class="preset-provider-block">
+            <span class="field-label" data-i18n="preset.label">Preset provider</span>
+            <div class="pref-dropdown preset-dropdown" id="presetDropdown">
+              <button type="button" class="pref-trigger preset-trigger" id="presetTrigger" aria-haspopup="menu" aria-expanded="false" aria-label="Preset provider" data-i18n-aria-label="preset.label">
+                <span class="provider-logo-slot" id="presetSelectedLogo"></span>
+                <span class="pref-value" id="presetValue">OpenAI-compatible (custom)</span>
+                <span class="dropdown-chevron" data-icon="chevronDown" data-size="13"></span>
+              </button>
+              <div class="dropdown-menu preset-menu" id="presetMenu" role="menu" aria-label="Preset provider" data-i18n-aria-label="preset.label" hidden></div>
+            </div>
+          </div>
+          <div class="providers-toolbar">
+            <button type="button" class="helper-link" id="updateProvidersBtn"><span data-icon="refresh" data-size="14"></span><span data-i18n="providers.update">Update Providers</span></button>
+            <span class="providers-status" id="providersStatus" role="status" aria-live="polite"></span>
+          </div>
+          <p class="preset-fixed-note" id="providerPresetNote" data-i18n="preset.geminiNote" hidden>Google AI Studio (Gemini) manages the endpoint automatically. Enter your API key.</p>
           <p class="endpoint-preview" id="endpointPreview" dir="ltr"></p>
 
           <div class="field">
@@ -3738,6 +4092,21 @@ html[data-theme="dark"] .toast {
               <input class="input" id="timeoutSec" type="number" min="5" max="120" step="1" inputmode="numeric">
               <span class="hint" data-i18n="test.timeoutHint">Per model (5–120)</span>
             </label>
+          </div>
+          <label class="switch-row retry-switch" for="autoRetry">
+            <input type="checkbox" id="autoRetry" class="switch-input">
+            <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+            <span class="switch-copy">
+              <span class="switch-title" data-i18n="retry.autoTitle">Auto Retry</span>
+              <span class="switch-desc" data-i18n="retry.autoDesc">Retry 429/503 and network or timeout failures after Retry-After or exponential backoff.</span>
+            </span>
+          </label>
+          <div class="retry-box">
+            <div class="retry-copy">
+              <span class="retry-title" data-i18n="retry.manualTitle">Manual Retry</span>
+              <span class="hint" data-i18n="retry.manualHint">Run a fresh attempt for failed models that are still waiting in the queue.</span>
+            </div>
+            <button type="button" class="btn btn--secondary btn--sm" id="retryQueuedBtn"><span data-icon="refresh" data-size="14"></span><span data-i18n="retry.button">Retry Queued</span><span class="btn-count" id="retryQueuedCount" hidden></span></button>
           </div>
           <p class="hint hint--block" data-i18n-html="test.hint"></p>
         </fieldset>
@@ -3873,7 +4242,11 @@ html[data-theme="dark"] .toast {
         <p class="form-error" id="baseUrlDialogError" role="alert" hidden></p>
         <button type="submit" class="btn btn--primary btn--full" id="baseUrlSuggestBtn"><span data-icon="sparkles" data-size="15"></span><span data-i18n="baseUrl.suggest">Suggest Base URLs</span></button>
         <div id="baseUrlResults" class="url-helper-results" hidden>
-          <p class="hint" id="baseUrlResultsHint"></p>
+          <div class="url-results-head">
+            <p class="hint" id="baseUrlResultsHint"></p>
+            <button type="button" class="btn btn--sm btn--soft" id="baseUrlProbeBtn"><span data-icon="activity" data-size="14"></span><span id="baseUrlProbeLabel" data-i18n="baseUrl.probeButton">Check candidates</span></button>
+          </div>
+          <p class="hint" data-i18n="baseUrl.probeHint">Optional: tests each URL with GET /models using the current API key.</p>
           <div class="url-suggestions" id="baseUrlSuggestions"></div>
           <div class="manual-base">
             <label class="field" for="manualBaseUrl">
@@ -3921,6 +4294,12 @@ html[data-theme="dark"] .toast {
           <span class="about-link-copy"><span class="about-link-title" data-i18n="about.issues">Issues</span><small data-i18n="about.issuesDesc">Report a bug or share an idea</small></span>
         </a>
       </div>
+      <div class="about-providers">
+        <div class="about-providers-head">
+          <span class="about-providers-title" data-i18n="preset.aboutTitle">Preset providers</span>
+        </div>
+        <div class="about-providers-list" id="aboutProvidersList"></div>
+      </div>
       <p class="about-note" data-i18n="about.localNote">Local-first by design: chats are never saved, and Safe mode keeps API keys out of storage.</p>
     </div>
     <div class="modal-foot">
@@ -3967,6 +4346,23 @@ const I18N = {
     'profile.optionWithModels': '{name} · {count} models',
     'field.providerName': 'Provider Name',
     'field.providerNamePlaceholder': 'e.g. OpenAI — personal',
+    'preset.label': 'Preset provider',
+    'preset.openaiCompatible': 'OpenAI-compatible (custom)',
+    'preset.customBase': 'Custom Base URL',
+    'preset.geminiNote': 'Google AI Studio (Gemini) manages its endpoint automatically. Enter your API key and fetch the model list.',
+    'preset.aboutTitle': 'Preset providers',
+    'preset.aboutEmpty': 'No preset providers configured.',
+    'preset.freeTier': 'Free tier',
+    'preset.standardTier': 'Standard',
+    'preset.delayShort': '{ms} ms default delay',
+    'providers.update': 'Update Providers',
+    'providers.statusBuiltin': 'Built-in list',
+    'providers.statusCache': 'Cached GitHub list',
+    'providers.statusRemote': 'Updated from GitHub',
+    'providers.statusUpdating': 'Updating…',
+    'providers.statusFailed': 'Update failed — built-in list',
+    'providers.updatedToast': 'Provider list updated from GitHub.',
+    'providers.failedToast': 'Couldn’t update providers. Using the built-in list.',
     'field.baseUrl': 'Base URL',
     'field.baseUrlPlaceholder': 'https://api.openai.com/v1',
     'baseUrl.detect': 'Detect from site',
@@ -3986,9 +4382,23 @@ const I18N = {
     'baseUrl.manualPlaceholder': 'https://api.example.com/v1',
     'baseUrl.manualInvalid': 'That Base URL doesn’t look right. Check the address and try again.',
     'baseUrl.applied': 'Base URL set to {url}',
+    'baseUrl.probeButton': 'Check candidates',
+    'baseUrl.probeChecking': 'Checking…',
+    'baseUrl.probeHint': 'Optional: tests each URL with GET /models using the current API key.',
+    'baseUrl.probeOk': '{count} models found',
+    'baseUrl.probeUnauthorized': 'Reachable — needs a valid API key',
+    'baseUrl.probeNotFound': 'Reachable — no /models endpoint here',
+    'baseUrl.probeEmpty': 'Reachable — no models returned',
+    'baseUrl.probeHttpError': 'HTTP {status}',
+    'baseUrl.probeNetwork': 'CORS or network blocked — try Proxy URL',
+    'baseUrl.probeNetworkProxy': 'Network blocked through the proxy — check the Proxy URL',
+    'baseUrl.probeNetworkNative': 'Network unreachable',
+    'baseUrl.probeTimeout': 'Timed out',
+    'baseUrl.probeGenericError': 'Couldn’t check this URL',
     'endpoint.empty': 'Your /models and /chat/completions URLs will show up here once you add a Base URL.',
     'field.apiKey': 'API Key',
     'field.apiKeyPlaceholder': 'sk-…',
+    'field.geminiKeyPlaceholder': 'Gemini API key (AIza…)',
     'key.show': 'Show key',
     'key.hide': 'Hide key',
     'proxy.summary': 'Proxy URL',
@@ -4007,7 +4417,13 @@ const I18N = {
     'test.concurrencyHint': 'Max parallel requests (1–10)',
     'test.timeoutLabel': 'Timeout (seconds)',
     'test.timeoutHint': 'Per model (5–120)',
-    'test.hint': 'Each model gets one tiny request to <code>/chat/completions</code>. Results stay in this tab only.',
+    'test.hint': 'Each model gets one tiny request to <code>/chat/completions</code> through the controlled queue. Results stay in this tab only.',
+    'retry.autoTitle': 'Auto Retry',
+    'retry.autoDesc': 'Retry 429/503 and network or timeout failures after Retry-After or exponential backoff.',
+    'retry.manualTitle': 'Manual Retry',
+    'retry.manualHint': 'Run a fresh attempt for failed models that are still waiting in the queue.',
+    'retry.button': 'Retry Queued',
+    'retry.noneToast': 'Nothing is waiting for retry.',
     'sidebar.note': 'Profiles and model lists live in this browser’s <code>localStorage</code>. Chats are never saved. Turn on Safe mode to keep your key out of storage.',
     'hero.badge': 'OpenAI-compatible · Model lab',
     'hero.titleA': 'Check your models here',
@@ -4064,12 +4480,14 @@ const I18N = {
     'status.idle': 'Untested',
     'status.queued': 'Queued',
     'status.testing': 'Checking',
-    'status.active': 'Active',
+    'status.active': 'Healthy',
     'status.rate_limited': 'Rate-limited',
+    'status.auth_error': 'Auth error',
+    'status.network': 'Network / CORS',
     'status.error': 'Error',
     'status.cancelled': 'Stopped',
     'filter.all': 'All',
-    'filter.active': 'Active',
+    'filter.active': 'Healthy',
     'filter.errors': 'Errors',
     'toolbar.filtersAria': 'Quick filters',
     'sort.off': 'Sort: active first',
@@ -4080,8 +4498,8 @@ const I18N = {
     'copy.titleEmpty': 'No active models to copy yet',
     'copy.title': 'Copy active model IDs',
     'stats.total': 'Total models',
-    'stats.active': 'Active',
-    'stats.rateLimited': 'Rate-limited',
+    'stats.active': 'Healthy',
+    'stats.rateLimited': 'Rate-limited / Queued',
     'stats.errors': 'Errors',
     'stats.emptyList': 'List is empty',
     'stats.pending': '{count} checking',
@@ -4090,12 +4508,14 @@ const I18N = {
     'stats.allChecked': 'All checked',
     'stats.ready': 'Ready to chat',
     'stats.noActiveYet': 'No active models yet',
-    'stats.code429': 'HTTP 429',
+    'stats.code429': '429 / 503',
+    'stats.queuedSub': '{count} queued',
+    'stats.errorBreakdown': 'Auth {auth} · Network {network}',
     'stats.none': 'None',
     'stats.needsAttention': 'Needs a look',
     'progress.stopping': 'Stopping test…',
     'progress.testing': 'Testing {done} of {total} models',
-    'progress.meta': 'Concurrency {concurrency} · timeout {timeout}s',
+    'progress.meta': 'Concurrency {concurrency} · timeout {timeout}s · delay {delay}ms',
     'progress.aria': 'Batch test progress',
     'models.subtitle.active': '{visible} active of {total} models{sort}',
     'models.subtitle.errors': '{visible} with errors or limits out of {total} models',
@@ -4119,12 +4539,13 @@ const I18N = {
     'models.row.deleteTitle': 'Delete model',
     'models.row.deleteAria': 'Delete {id}',
     'result.activeTitle': 'OK in {ms} ms',
-    'result.rateDetail': '429 · {detail}',
+    'result.rateDetail': '{status} · {detail}',
     'result.rateFallback': 'Rate-limited',
     'result.testingDetail': 'Sending request…',
     'result.testingTitle': 'Checking the model',
     'result.queuedDetail': 'Waiting for a slot',
     'result.queuedTitle': 'Queued for testing',
+    'result.retryIn': 'retry in {seconds}s',
     'result.cancelledDetail': 'Stopped by you',
     'result.cancelledTitle': 'Test stopped',
     'result.idleDetail': 'Not tested yet',
@@ -4206,8 +4627,10 @@ const I18N = {
     'test.titleTest': 'Test all models with controlled concurrency',
     'test.stoppedToast': 'Batch test stopped.',
     'test.donePrefix': 'Test done',
-    'test.partActive': '{count} active',
+    'test.partActive': '{count} healthy',
     'test.partLimited': '{count} rate-limited',
+    'test.partAuth': '{count} auth errors',
+    'test.partNetwork': '{count} network errors',
     'test.partErrors': '{count} errors',
     'sort.toastOn': 'Active models moved to the top — fastest first.',
     'sort.toastOnEmpty': 'Active-first sorting is on. After you test, the fastest models will rise to the top.',
@@ -4254,6 +4677,7 @@ const I18N = {
     'validation.baseUrlInvalid': 'That Base URL doesn’t look right. Use a full http/https URL.',
     'validation.baseUrlProtocol': 'Base URL has to start with http:// or https://.',
     'validation.proxyInvalid': 'That Proxy URL doesn’t look right. Use a full http/https URL or a template with {url}.',
+    'validation.apiKeyMissing': 'Enter an API key for {provider}.',
     'save.profileSuccess': 'Profile saved.',
     'storage.saveErrorToast': 'Couldn’t save locally. Check your browser storage or private mode.',
     'storage.unavailableToast': 'Local storage isn’t available — profiles will only last until you close this tab.',
@@ -4306,6 +4730,23 @@ const I18N = {
     'profile.optionWithModels': '{name} · {count} مدل',
     'field.providerName': 'Provider Name',
     'field.providerNamePlaceholder': 'مثلاً OpenAI — حساب شخصی',
+    'preset.label': 'پرووایدر آماده',
+    'preset.openaiCompatible': 'OpenAI-compatible (دلخواه)',
+    'preset.customBase': 'Base URL دلخواه',
+    'preset.geminiNote': 'Google AI Studio (Gemini) مسیر endpoint رو خودش مدیریت می‌کنه. API Key رو وارد کن و لیست مدل‌ها رو بگیر.',
+    'preset.aboutTitle': 'پرووایدرهای آماده',
+    'preset.aboutEmpty': 'هیچ پرووایدر آماده‌ای تنظیم نشده.',
+    'preset.freeTier': 'سطح رایگان',
+    'preset.standardTier': 'معمولی',
+    'preset.delayShort': 'فاصله پیش‌فرض {ms} میلی‌ثانیه',
+    'providers.update': 'به‌روزرسانی پرووایدرها',
+    'providers.statusBuiltin': 'لیست داخلی',
+    'providers.statusCache': 'لیست ذخیره‌شده GitHub',
+    'providers.statusRemote': 'به‌روز از GitHub',
+    'providers.statusUpdating': 'در حال به‌روزرسانی…',
+    'providers.statusFailed': 'به‌روزرسانی ناموفق — لیست داخلی',
+    'providers.updatedToast': 'لیست پرووایدرها از GitHub به‌روز شد.',
+    'providers.failedToast': 'لیست پرووایدرها به‌روز نشد. از لیست داخلی استفاده می‌شود.',
     'field.baseUrl': 'Base URL',
     'field.baseUrlPlaceholder': 'https://api.openai.com/v1',
     'baseUrl.detect': 'تشخیص از آدرس سایت',
@@ -4325,9 +4766,23 @@ const I18N = {
     'baseUrl.manualPlaceholder': 'https://api.example.com/v1',
     'baseUrl.manualInvalid': 'این Base URL درست به نظر نمی‌رسه. آدرس رو چک کن و دوباره امتحان کن.',
     'baseUrl.applied': 'Base URL روی {url} تنظیم شد.',
+    'baseUrl.probeButton': 'بررسی گزینه‌ها',
+    'baseUrl.probeChecking': 'در حال بررسی…',
+    'baseUrl.probeHint': 'اختیاری: هر آدرس رو با GET /models و API Key فعلی تست می‌کنه.',
+    'baseUrl.probeOk': '{count} مدل پیدا شد',
+    'baseUrl.probeUnauthorized': 'در دسترس — نیاز به API Key معتبر',
+    'baseUrl.probeNotFound': 'در دسترس — /models اینجا نیست',
+    'baseUrl.probeEmpty': 'در دسترس — مدلی برنگشت',
+    'baseUrl.probeHttpError': 'HTTP {status}',
+    'baseUrl.probeNetwork': 'CORS یا شبکه مانع شد — Proxy URL را امتحان کن',
+    'baseUrl.probeNetworkProxy': 'شبکه از طریق پراکسی در دسترس نیست — Proxy URL را چک کن',
+    'baseUrl.probeNetworkNative': 'شبکه در دسترس نیست',
+    'baseUrl.probeTimeout': 'زمان تمام شد',
+    'baseUrl.probeGenericError': 'بررسی این آدرس ممکن نشد',
     'endpoint.empty': 'به‌محض واردکردن Base URL، مسیرهای /models و /chat/completions همین‌جا نشون داده می‌شن.',
     'field.apiKey': 'API Key',
     'field.apiKeyPlaceholder': 'sk-…',
+    'field.geminiKeyPlaceholder': 'API Key جمینای (AIza…)',
     'key.show': 'نمایش کلید',
     'key.hide': 'مخفی کردن کلید',
     'proxy.summary': 'Proxy URL',
@@ -4346,7 +4801,13 @@ const I18N = {
     'test.concurrencyHint': 'بیشترین درخواست هم‌زمان (۱ تا ۱۰)',
     'test.timeoutLabel': 'تایم‌اوت (ثانیه)',
     'test.timeoutHint': 'برای هر مدل (۵ تا ۱۲۰)',
-    'test.hint': 'برای هر مدل یه درخواست کوتاه به <code>/chat/completions</code> فرستاده می‌شه. نتیجه‌ها فقط توی همین تب می‌مونن.',
+    'test.hint': 'برای هر مدل یه درخواست کوتاه به <code>/chat/completions</code> از طریق صف کنترل‌شده فرستاده می‌شه. نتیجه‌ها فقط توی همین تب می‌مونن.',
+    'retry.autoTitle': 'تلاش مجدد خودکار',
+    'retry.autoDesc': 'خطاهای 429/503 و شبکه یا تایم‌اوت را با Retry-After یا Exponential Backoff دوباره امتحان می‌کند.',
+    'retry.manualTitle': 'تلاش مجدد دستی',
+    'retry.manualHint': 'برای مدل‌های ناموفقی که هنوز در صف‌اند یک تلاش تازه اجرا می‌کند.',
+    'retry.button': 'Retry Queued',
+    'retry.noneToast': 'چیزی برای تلاش مجدد در صف نیست.',
     'sidebar.note': 'پروفایل‌ها و لیست مدل‌ها توی <code>localStorage</code> همین مرورگر می‌مونن. گفتگوها هیچ‌وقت ذخیره نمی‌شن. اگه نمی‌خوای کلیدت ذخیره بشه، «حالت امن» رو روشن کن.',
     'hero.badge': 'OpenAI-compatible · آزمایشگاه مدل‌ها',
     'hero.titleA': 'مدل‌ها رو قبل از وارد کردن به ایجنت',
@@ -4403,12 +4864,14 @@ const I18N = {
     'status.idle': 'تست‌نشده',
     'status.queued': 'در صف',
     'status.testing': 'در حال بررسی',
-    'status.active': 'فعال',
+    'status.active': 'سالم',
     'status.rate_limited': 'محدودیت',
+    'status.auth_error': 'خطای احراز هویت',
+    'status.network': 'شبکه / CORS',
     'status.error': 'خطا',
     'status.cancelled': 'متوقف شد',
     'filter.all': 'همه',
-    'filter.active': 'فعال‌ها',
+    'filter.active': 'سالم‌ها',
     'filter.errors': 'خطاها',
     'toolbar.filtersAria': 'فیلتر سریع مدل‌ها',
     'sort.off': 'مرتب‌سازی: فعال‌ها اول',
@@ -4419,8 +4882,8 @@ const I18N = {
     'copy.titleEmpty': 'هنوز مدل فعالی برای کپی نداری',
     'copy.title': 'کپی شناسه مدل‌های فعال',
     'stats.total': 'کل مدل‌ها',
-    'stats.active': 'فعال',
-    'stats.rateLimited': 'محدودیت',
+    'stats.active': 'سالم',
+    'stats.rateLimited': 'محدودیت / در صف',
     'stats.errors': 'خطا',
     'stats.emptyList': 'لیست خالیه',
     'stats.pending': '{count} در حال بررسی',
@@ -4429,12 +4892,14 @@ const I18N = {
     'stats.allChecked': 'همه تست شدن',
     'stats.ready': 'آماده چت',
     'stats.noActiveYet': 'هنوز مدل فعالی نیست',
-    'stats.code429': 'کد ۴۲۹',
+    'stats.code429': '۴۲۹ / ۵۰۳',
+    'stats.queuedSub': '{count} در صف',
+    'stats.errorBreakdown': 'احراز هویت {auth} · شبکه {network}',
     'stats.none': 'موردی نیست',
     'stats.needsAttention': 'نیاز به بررسی',
     'progress.stopping': 'دارم تست رو متوقف می‌کنم…',
     'progress.testing': 'دارم {done} از {total} مدل رو تست می‌کنم',
-    'progress.meta': 'هم‌زمانی {concurrency} · تایم‌اوت {timeout} ثانیه',
+    'progress.meta': 'هم‌زمانی {concurrency} · تایم‌اوت {timeout} ثانیه · فاصله {delay} میلی‌ثانیه',
     'progress.aria': 'پیشرفت تست دسته‌جمعی',
     'models.subtitle.active': '{visible} مدل فعال از {total} مدل{sort}',
     'models.subtitle.errors': '{visible} مدل با خطا یا محدودیت از {total} مدل',
@@ -4458,12 +4923,13 @@ const I18N = {
     'models.row.deleteTitle': 'حذف مدل',
     'models.row.deleteAria': 'حذف {id}',
     'result.activeTitle': 'پاسخ موفق در {ms} میلی‌ثانیه',
-    'result.rateDetail': '429 · {detail}',
+    'result.rateDetail': '{status} · {detail}',
     'result.rateFallback': 'محدودیت درخواست',
     'result.testingDetail': 'دارم درخواست می‌فرستم…',
     'result.testingTitle': 'در حال بررسی مدل',
     'result.queuedDetail': 'در انتظار نوبت',
     'result.queuedTitle': 'توی صف تست',
+    'result.retryIn': 'تلاش مجدد تا {seconds} ثانیه دیگر',
     'result.cancelledDetail': 'توسط تو متوقف شد',
     'result.cancelledTitle': 'تست متوقف شد',
     'result.idleDetail': 'هنوز تست نشده',
@@ -4545,8 +5011,10 @@ const I18N = {
     'test.titleTest': 'تست همه مدل‌ها با محدودیت هم‌زمانی',
     'test.stoppedToast': 'تست دسته‌جمعی متوقف شد.',
     'test.donePrefix': 'تست تموم شد',
-    'test.partActive': '{count} فعال',
+    'test.partActive': '{count} سالم',
     'test.partLimited': '{count} محدود',
+    'test.partAuth': '{count} خطای احراز هویت',
+    'test.partNetwork': '{count} خطای شبکه',
     'test.partErrors': '{count} خطا',
     'sort.toastOn': 'فعال‌ها رفتن بالا؛ سریع‌ترین‌ها اول.',
     'sort.toastOnEmpty': 'مرتب‌سازی فعال شد؛ بعد از تست، سریع‌ترین‌ها میان بالا.',
@@ -4593,6 +5061,7 @@ const I18N = {
     'validation.baseUrlInvalid': 'Base URL معتبر نیست. یه آدرس کامل با http یا https وارد کن.',
     'validation.baseUrlProtocol': 'Base URL باید با http:// یا https:// شروع بشه.',
     'validation.proxyInvalid': 'Proxy URL معتبر نیست. یه آدرس کامل http/https یا قالبی که {url} داره وارد کن.',
+    'validation.apiKeyMissing': 'API Key را برای {provider} وارد کن.',
     'save.profileSuccess': 'پروفایل ذخیره شد.',
     'storage.saveErrorToast': 'ذخیره محلی نشد؛ فضای مرورگر یا حالت ناشناس رو چک کن.',
     'storage.unavailableToast': 'حافظه محلی در دسترس نیست؛ پروفایل‌ها فقط تا بستن این تب می‌مونن.',
@@ -4625,6 +5094,39 @@ const I18N = {
 
   const STORAGE_KEY = 'api-checker:v1';
   const DEMO_MEDIA = Object.freeze({ en: 'assets/demo-en.gif', fa: 'assets/demo-fa.gif' });
+  const DEFAULT_PROVIDER_ID = 'openai-compatible';
+  const CUSTOM_PROVIDER = Object.freeze({
+    id: DEFAULT_PROVIDER_ID,
+    nameKey: 'preset.openaiCompatible',
+    adapter: 'openai',
+    baseUrl: '',
+    defaultDelayMs: 0,
+    fixedBaseUrl: false,
+    requiresApiKey: false,
+    isCustom: true,
+    icon: 'sliders',
+  });
+  const BUILTIN_PROVIDERS = Object.freeze([
+    Object.freeze({
+      id: 'google-gemini',
+      name: 'Google AI Studio (Gemini)',
+      type: 'gemini',
+      baseUrl: 'https://generativelanguage.googleapis.com/v1beta',
+      freeTier: true,
+      defaultDelayMs: 500,
+      keyPrefix: 'AIza',
+      logo: 'assets/providers/google-ai-studio.svg',
+      adapter: 'gemini',
+      fixedBaseUrl: true,
+      requiresApiKey: true,
+      noteKey: 'preset.geminiNote',
+      keyPlaceholderKey: 'field.geminiKeyPlaceholder',
+    }),
+  ]);
+  const BUNDLED_PROVIDER_LOGOS = Object.freeze({ 'google-gemini': 'assets/providers/google-ai-studio.svg' });
+  const PROVIDERS_URL = 'https://raw.githubusercontent.com/roy2418/api-checker/main/providers.json';
+  const PROVIDERS_CACHE_KEY = 'api-checker:providers:v1';
+  const TEST_MAX_ATTEMPTS = 3;
   const CHAT_TIMEOUT_MS = 120000;
   const MAX_ERROR_LENGTH = 240;
 
@@ -4632,6 +5134,7 @@ const I18N = {
     concurrency: 3,
     timeoutSec: 20,
     safeMode: false,
+    autoRetry: true,
     filter: 'all',
     sortActive: false,
     theme: 'system',
@@ -4644,6 +5147,8 @@ const I18N = {
     testing: { labelKey: 'status.testing' },
     active: { labelKey: 'status.active' },
     rate_limited: { labelKey: 'status.rate_limited' },
+    auth_error: { labelKey: 'status.auth_error' },
+    network: { labelKey: 'status.network' },
     error: { labelKey: 'status.error' },
     cancelled: { labelKey: 'status.cancelled' },
   };
@@ -4704,6 +5209,8 @@ const I18N = {
     nativeSecretTimer: null,
     nativePendingSecrets: new Map(),
     saveBadgeState: 'saved',
+    baseUrlProbe: { running: false, runId: 0, controller: null },
+    providers: { list: BUILTIN_PROVIDERS.slice(), source: 'builtin', loading: false },
   };
 
   let data = null;
@@ -4754,6 +5261,120 @@ const I18N = {
     return String(value);
   }
 
+  function getReadyProviders() {
+    const list = runtime.providers && runtime.providers.list;
+    return Array.isArray(list) && list.length ? list : BUILTIN_PROVIDERS;
+  }
+
+  function getProviderChoices() {
+    return [CUSTOM_PROVIDER, ...getReadyProviders()];
+  }
+
+  function getProviderPreset(id) {
+    if (id === CUSTOM_PROVIDER.id) return CUSTOM_PROVIDER;
+    return getReadyProviders().find((preset) => preset.id === id) || CUSTOM_PROVIDER;
+  }
+
+  function isKnownProviderId(id) {
+    return id === CUSTOM_PROVIDER.id || getReadyProviders().some((preset) => preset.id === id);
+  }
+
+  function providerDisplayName(preset) {
+    return preset.nameKey ? t(preset.nameKey) : (preset.name || preset.id);
+  }
+
+  function providerBaseUrl(profile) {
+    const preset = getProviderPreset(profile && profile.provider);
+    return normalizeBaseUrl(preset.fixedBaseUrl ? preset.baseUrl : (profile && profile.baseUrl));
+  }
+
+  function connectionIdentity(profile) {
+    const preset = getProviderPreset(profile && profile.provider);
+    return `${preset.id}|${providerBaseUrl(profile)}`;
+  }
+
+  function providerInitials(name) {
+    const words = String(name || '').replace(/\([^)]*\)/g, ' ').trim().split(/\s+/).filter(Boolean);
+    if (!words.length) return '?';
+    if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
+    return `${words[0][0]}${words[1][0]}`.toUpperCase();
+  }
+
+  function providerLogoSource(preset) {
+    const bundled = BUNDLED_PROVIDER_LOGOS[preset.id];
+    if (bundled) return bundled;
+    const logo = String(preset.logo || '').trim();
+    if (!logo) return '';
+    if (/^https:\/\//i.test(logo)) return logo;
+    if (/^assets\/[A-Za-z0-9._/-]+$/.test(logo) && !logo.includes('..')) return logo;
+    return '';
+  }
+
+  function normalizeProviderRecord(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    const id = typeof raw.id === 'string' ? raw.id.trim() : '';
+    if (!/^[a-z0-9][a-z0-9-]{1,47}$/.test(id) || id === DEFAULT_PROVIDER_ID) return null;
+    const name = typeof raw.name === 'string' ? raw.name.trim().slice(0, 80) : '';
+    if (!name) return null;
+    const typeRaw = typeof raw.type === 'string' ? raw.type.trim().toLowerCase() : '';
+    const type = typeRaw === 'gemini' ? 'gemini' : (typeRaw === 'openai-compatible' || typeRaw === 'openai' ? 'openai-compatible' : '');
+    if (!type) return null;
+    let baseUrl = '';
+    try {
+      const parsed = new URL(String(raw.baseUrl || '').trim());
+      if (parsed.protocol === 'http:' || parsed.protocol === 'https:') baseUrl = normalizeBaseUrl(parsed.toString());
+    } catch (error) {
+      baseUrl = '';
+    }
+    if (!baseUrl) return null;
+    const delayRaw = Number(raw.defaultDelayMs);
+    const delay = Number.isFinite(delayRaw) ? clamp(Math.round(delayRaw), 0, 60000) : 0;
+    let logo = typeof raw.logo === 'string' ? raw.logo.trim().slice(0, 300) : '';
+    if (logo && !/^https:\/\//i.test(logo)) {
+      if (!/^assets\/[A-Za-z0-9._/-]+$/.test(logo) || logo.includes('..')) logo = '';
+    }
+    const gemini = type === 'gemini';
+    return {
+      id,
+      name,
+      type,
+      baseUrl,
+      freeTier: Boolean(raw.freeTier),
+      defaultDelayMs: delay,
+      keyPrefix: typeof raw.keyPrefix === 'string' ? raw.keyPrefix.trim().slice(0, 16) : '',
+      logo,
+      adapter: gemini ? 'gemini' : 'openai',
+      fixedBaseUrl: gemini,
+      requiresApiKey: gemini,
+      noteKey: gemini ? 'preset.geminiNote' : '',
+      keyPlaceholderKey: gemini ? 'field.geminiKeyPlaceholder' : '',
+    };
+  }
+
+  function normalizeProvidersPayload(payload) {
+    const list = Array.isArray(payload) ? payload : (payload && Array.isArray(payload.providers) ? payload.providers : null);
+    if (!Array.isArray(list) || !list.length) return null;
+    const seen = new Set();
+    const providers = [];
+    for (const raw of list) {
+      const provider = normalizeProviderRecord(raw);
+      if (!provider || seen.has(provider.id)) continue;
+      seen.add(provider.id);
+      providers.push(provider);
+    }
+    return providers.length ? providers : null;
+  }
+
+  function readCachedProviders() {
+    try {
+      const raw = window.localStorage.getItem(PROVIDERS_CACHE_KEY);
+      if (!raw) return null;
+      return normalizeProvidersPayload(JSON.parse(raw));
+    } catch (error) {
+      return null;
+    }
+  }
+
   function clamp(value, min, max) {
     return Math.min(max, Math.max(min, value));
   }
@@ -4790,6 +5411,9 @@ const I18N = {
     return {
       id: uid('p'),
       name,
+      provider: DEFAULT_PROVIDER_ID,
+      previousProvider: '',
+      previousBaseUrl: '',
       baseUrl: '',
       apiKey: '',
       proxyUrl: '',
@@ -4818,6 +5442,7 @@ const I18N = {
       settings.concurrency = clamp(Math.floor(Number(raw.concurrency) || 3), 1, 10);
       settings.timeoutSec = clamp(Math.floor(Number(raw.timeoutSec) || 20), 5, 120);
       settings.safeMode = Boolean(raw.safeMode);
+      settings.autoRetry = raw.autoRetry !== false;
       settings.filter = ['all', 'active', 'errors'].includes(raw.filter) ? raw.filter : 'all';
       settings.sortActive = Boolean(raw.sortActive);
       settings.theme = legacy ? 'system' : (['system', 'dark', 'light'].includes(raw.theme) ? raw.theme : 'system');
@@ -4854,9 +5479,20 @@ const I18N = {
       let profileName = typeof raw.name === 'string' ? raw.name : '';
       if (/^ارائه‌دهنده\s+[0-9۰-۹]+$/.test(profileName.trim())) profileName = '';
 
+      const provider = typeof raw.provider === 'string' && isKnownProviderId(raw.provider)
+        ? raw.provider
+        : DEFAULT_PROVIDER_ID;
+      const previousProvider = typeof raw.previousProvider === 'string' && isKnownProviderId(raw.previousProvider)
+        ? raw.previousProvider
+        : '';
+      const previousBaseUrl = typeof raw.previousBaseUrl === 'string' ? raw.previousBaseUrl : '';
+
       profiles.push({
         id,
         name: profileName,
+        provider,
+        previousProvider,
+        previousBaseUrl,
         baseUrl: typeof raw.baseUrl === 'string' ? raw.baseUrl : '',
         apiKey: settings.safeMode ? '' : (typeof raw.apiKey === 'string' ? raw.apiKey : ''),
         proxyUrl: typeof raw.proxyUrl === 'string' ? raw.proxyUrl : '',
@@ -4906,6 +5542,9 @@ const I18N = {
       profiles: data.profiles.map((profile) => ({
         id: profile.id,
         name: profile.name,
+        provider: getProviderPreset(profile.provider).id,
+        previousProvider: profile.previousProvider || '',
+        previousBaseUrl: profile.previousBaseUrl || '',
         baseUrl: profile.baseUrl,
         apiKey: safe || runtime.nativeSecrets ? '' : (profile.apiKey || ''),
         proxyUrl: profile.proxyUrl,
@@ -5028,7 +5667,7 @@ const I18N = {
 
   function resultFor(profile, modelId) {
     const testedBase = runtime.resultsBase.get(profile.id);
-    if (testedBase !== undefined && testedBase !== normalizeBaseUrl(profile.baseUrl)) return null;
+    if (testedBase !== undefined && testedBase !== connectionIdentity(profile)) return null;
     return runtime.results.get(profile.id)?.get(modelId) || null;
   }
 
@@ -5037,6 +5676,8 @@ const I18N = {
       total: profile.models.length,
       active: 0,
       rate_limited: 0,
+      auth_error: 0,
+      network: 0,
       error: 0,
       idle: 0,
       testing: 0,
@@ -5064,7 +5705,7 @@ const I18N = {
     });
 
     if (filter === 'active') rows = rows.filter((row) => row.status === 'active');
-    else if (filter === 'errors') rows = rows.filter((row) => row.status === 'error' || row.status === 'rate_limited');
+    else if (filter === 'errors') rows = rows.filter((row) => ['error', 'rate_limited', 'auth_error', 'network'].includes(row.status));
 
     if (data.settings.sortActive) {
       rows.sort((a, b) => {
@@ -5096,8 +5737,214 @@ const I18N = {
     els.profileTrigger.setAttribute('aria-label', `${t('profile.selectLabel')}: ${activeLabel}`);
   }
 
+  function providerLogoHtml(preset, extraClass = '') {
+    if (preset.icon) {
+      return `<span class="provider-logo provider-logo--icon ${extraClass}" aria-hidden="true">${svgIcon(preset.icon, 15)}</span>`;
+    }
+    const src = providerLogoSource(preset);
+    const fallback = providerInitials(providerDisplayName(preset));
+    return `<span class="provider-logo ${extraClass}${src ? '' : ' is-fallback'}" aria-hidden="true">${src ? `<img class="provider-logo-img" src="${escapeHtml(src)}" alt="" loading="lazy" decoding="async">` : ''}<span class="provider-logo-fallback">${escapeHtml(fallback)}</span></span>`;
+  }
+
+  function attachProviderLogoFallbacks(root) {
+    if (!root) return;
+    root.querySelectorAll('img.provider-logo-img').forEach((img) => {
+      const fail = () => {
+        const holder = img.closest('.provider-logo');
+        if (holder) holder.classList.add('is-fallback');
+        img.hidden = true;
+      };
+      if (img.complete && img.naturalWidth === 0) {
+        fail();
+        return;
+      }
+      img.addEventListener('error', fail, { once: true });
+    });
+  }
+
+  function renderProvidersStatus() {
+    if (!els.providersStatus) return;
+    const state = runtime.providers;
+    let key = 'providers.statusBuiltin';
+    if (state.loading) key = 'providers.statusUpdating';
+    else if (state.source === 'failed') key = 'providers.statusFailed';
+    else if (state.source === 'remote') key = 'providers.statusRemote';
+    else if (state.source === 'cache') key = 'providers.statusCache';
+    els.providersStatus.textContent = t(key);
+    els.providersStatus.dataset.state = state.loading ? 'loading' : (state.source || 'builtin');
+    if (els.updateProvidersBtn) {
+      els.updateProvidersBtn.disabled = Boolean(state.loading) || isLocked();
+      els.updateProvidersBtn.setAttribute('aria-busy', String(Boolean(state.loading)));
+    }
+  }
+
+  function renderPresetOptions() {
+    if (!data || !els.presetMenu) return;
+    const profile = getActiveProfile();
+    const active = getProviderPreset(profile.provider);
+    const activeName = providerDisplayName(active);
+    els.presetValue.textContent = activeName;
+    els.presetTrigger.setAttribute('aria-label', `${t('preset.label')}: ${activeName}`);
+    if (els.presetSelectedLogo) {
+      els.presetSelectedLogo.innerHTML = providerLogoHtml(active, 'provider-logo--sm');
+      attachProviderLogoFallbacks(els.presetSelectedLogo);
+    }
+    els.presetMenu.innerHTML = getProviderChoices()
+      .map((preset) => {
+        const custom = Boolean(preset.isCustom);
+        const baseLabel = custom ? t('preset.customBase') : preset.baseUrl;
+        return `<button type="button" class="dropdown-option preset-option" role="menuitemradio" aria-checked="${preset.id === active.id}" data-value="${escapeHtml(preset.id)}">${providerLogoHtml(preset, 'provider-logo--sm')}<span class="preset-option-copy"><span>${escapeHtml(providerDisplayName(preset))}</span><small${custom ? '' : ' dir="ltr"'}>${escapeHtml(baseLabel)}</small></span><span class="dropdown-check">${svgIcon('check', 14)}</span></button>`;
+      })
+      .join('');
+    attachProviderLogoFallbacks(els.presetMenu);
+    renderProvidersStatus();
+  }
+
+  function renderAboutProviders() {
+    if (!data || !els.aboutProvidersList) return;
+    const providers = getReadyProviders();
+    if (!providers.length) {
+      els.aboutProvidersList.innerHTML = `<p class="about-providers-empty">${escapeHtml(t('preset.aboutEmpty'))}</p>`;
+      return;
+    }
+    els.aboutProvidersList.innerHTML = providers
+      .map((preset) => {
+        const delay = preset.defaultDelayMs ? t('preset.delayShort', { ms: faNum(preset.defaultDelayMs) }) : '';
+        const meta = [preset.freeTier ? t('preset.freeTier') : t('preset.standardTier'), delay].filter(Boolean).join(' · ');
+        return `<div class="about-provider-row">
+          ${providerLogoHtml(preset, 'provider-logo--md')}
+          <div class="about-provider-copy"><span class="about-provider-name">${escapeHtml(providerDisplayName(preset))}</span><small>${escapeHtml(meta)}</small></div>
+        </div>`;
+      })
+      .join('');
+    attachProviderLogoFallbacks(els.aboutProvidersList);
+  }
+
+  function syncProviderModeUI() {
+    if (!data || !els.baseUrlField) return;
+    const profile = getActiveProfile();
+    const preset = getProviderPreset(profile.provider);
+    const fixed = Boolean(preset.fixedBaseUrl);
+    els.baseUrlField.hidden = fixed;
+    els.detectBaseUrlBtn.hidden = fixed;
+    if (els.providerPresetNote) {
+      els.providerPresetNote.hidden = !fixed;
+      if (fixed) els.providerPresetNote.textContent = t(preset.noteKey || 'preset.geminiNote');
+    }
+    if (preset.keyPlaceholderKey) els.apiKey.placeholder = t(preset.keyPlaceholderKey);
+    else if (preset.keyPrefix) els.apiKey.placeholder = `${preset.keyPrefix}…`;
+    else els.apiKey.placeholder = t('field.apiKeyPlaceholder');
+    updateEndpointPreview();
+  }
+
+  function selectProviderPreset(nextId) {
+    if (isLocked()) return;
+    const profile = getActiveProfile();
+    const currentPreset = getProviderPreset(profile.provider);
+    const nextPreset = getProviderPreset(nextId);
+    if (currentPreset.id === nextPreset.id) return;
+    if (nextPreset.fixedBaseUrl) {
+      if (!currentPreset.fixedBaseUrl) {
+        profile.previousProvider = currentPreset.id;
+        profile.previousBaseUrl = profile.baseUrl || '';
+      }
+    } else {
+      if (currentPreset.fixedBaseUrl && profile.previousProvider === nextPreset.id) {
+        profile.baseUrl = profile.previousBaseUrl || '';
+      } else {
+        profile.baseUrl = nextPreset.baseUrl || '';
+      }
+      profile.previousProvider = '';
+      profile.previousBaseUrl = '';
+    }
+    profile.provider = nextPreset.id;
+    profile.updatedAt = Date.now();
+    runtime.alert = null;
+    clearResultsIfBaseChanged(profile);
+    flushPersist();
+    renderSidebar({ syncFields: true });
+    renderMain();
+  }
+
+  function reconcileProviderSelectionAfterUpdate() {
+    let changed = false;
+    for (const profile of data.profiles) {
+      if (!isKnownProviderId(profile.provider)) {
+        profile.provider = DEFAULT_PROVIDER_ID;
+        profile.previousProvider = '';
+        profile.previousBaseUrl = '';
+        changed = true;
+      }
+      if (profile.previousProvider && !isKnownProviderId(profile.previousProvider)) {
+        profile.previousProvider = '';
+        profile.previousBaseUrl = '';
+        changed = true;
+      }
+    }
+    if (changed) flushPersist();
+  }
+
+  async function updateProvidersFromGitHub() {
+    if (runtime.providers.loading || isLocked()) return;
+    runtime.providers.loading = true;
+    renderProvidersStatus();
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), 10000);
+    try {
+      const response = await fetch(`${PROVIDERS_URL}?v=${Date.now()}`, {
+        cache: 'no-store',
+        headers: { Accept: 'application/json' },
+        signal: controller.signal,
+      });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const payload = await response.json();
+      const providers = normalizeProvidersPayload(payload);
+      if (!providers || !providers.length) throw new Error('Invalid providers.json');
+      runtime.providers.list = providers;
+      runtime.providers.source = 'remote';
+      try {
+        const compact = providers.map((preset) => ({
+          id: preset.id,
+          name: preset.name,
+          type: preset.type,
+          baseUrl: preset.baseUrl,
+          freeTier: Boolean(preset.freeTier),
+          defaultDelayMs: preset.defaultDelayMs,
+          keyPrefix: preset.keyPrefix,
+          logo: preset.logo,
+        }));
+        window.localStorage.setItem(PROVIDERS_CACHE_KEY, JSON.stringify({ schemaVersion: 1, providers: compact }));
+      } catch (storageError) {
+        // The live list still works for this session when storage is unavailable.
+      }
+      reconcileProviderSelectionAfterUpdate();
+      showToast(t('providers.updatedToast'), 'success');
+    } catch (error) {
+      runtime.providers.list = BUILTIN_PROVIDERS.slice();
+      runtime.providers.source = 'failed';
+      try { window.localStorage.removeItem(PROVIDERS_CACHE_KEY); } catch (storageError) {}
+      reconcileProviderSelectionAfterUpdate();
+      showToast(t('providers.failedToast'), 'error');
+    } finally {
+      window.clearTimeout(timer);
+      runtime.providers.loading = false;
+      renderProvidersStatus();
+      if (data) {
+        renderSidebar({ syncFields: true });
+        renderAboutProviders();
+        renderMain();
+      }
+    }
+  }
+
   function updateEndpointPreview() {
     const profile = getActiveProfile();
+    const preset = getProviderPreset(profile.provider);
+    if (preset.adapter === 'gemini') {
+      els.endpointPreview.dir = 'ltr';
+      els.endpointPreview.textContent = `Gemini API · ${preset.baseUrl}/models · models/{model}:generateContent`;
+      return;
+    }
     const base = normalizeBaseUrl(profile.baseUrl);
     if (!base) {
       els.endpointPreview.dir = isRtl() ? 'rtl' : 'ltr';
@@ -5121,7 +5968,8 @@ const I18N = {
   function updateTopButtons() {
     if (!data) return;
     const profile = getActiveProfile();
-    const hasBase = Boolean((profile.baseUrl || '').trim());
+    const preset = getProviderPreset(profile.provider);
+    const hasBase = Boolean(preset.fixedBaseUrl || (profile.baseUrl || '').trim());
 
     if (runtime.fetch.running) {
       els.fetchBtnIcon.innerHTML = '<span class="spinner"></span>';
@@ -5168,11 +6016,14 @@ const I18N = {
     els.addModelBtn.disabled = locked;
     els.editListBtn.disabled = locked;
     updateTopButtons();
+    renderProvidersStatus();
+    updateRetryQueuedButton();
   }
 
   function renderSidebar({ syncFields = false } = {}) {
     const profile = getActiveProfile();
     renderProfileOptions();
+    renderPresetOptions();
     if (syncFields) {
       els.providerName.value = profile.name || '';
       els.baseUrl.value = profile.baseUrl || '';
@@ -5182,9 +6033,10 @@ const I18N = {
       setKeyVisibility(false);
     }
     els.safeMode.checked = Boolean(data.settings.safeMode);
+    els.autoRetry.checked = Boolean(data.settings.autoRetry);
     els.concurrency.value = String(data.settings.concurrency);
     els.timeoutSec.value = String(data.settings.timeoutSec);
-    updateEndpointPreview();
+    syncProviderModeUI();
     syncLockState();
   }
 
@@ -5264,6 +6116,8 @@ const I18N = {
   function renderStats() {
     const counts = countsFor(getActiveProfile());
     const pending = counts.testing + counts.queued;
+    const limitedOrQueued = counts.rate_limited + counts.queued;
+    const problems = counts.error + counts.auth_error + counts.network;
     let totalSub = t('stats.emptyList');
     if (pending > 0) totalSub = t('stats.pending', { count: faNum(pending) });
     else if (counts.idle > 0) totalSub = t('stats.untested', { count: faNum(counts.idle) });
@@ -5273,8 +6127,8 @@ const I18N = {
     els.statsHost.innerHTML = `<div class="stats-grid">
       ${statCard('neutral', 'layers', t('stats.total'), counts.total, totalSub)}
       ${statCard('active', 'activity', t('stats.active'), counts.active, counts.active > 0 ? t('stats.ready') : t('stats.noActiveYet'))}
-      ${statCard('rate', 'clock', t('stats.rateLimited'), counts.rate_limited, counts.rate_limited > 0 ? t('stats.code429') : t('stats.none'))}
-      ${statCard('error', 'alertTriangle', t('stats.errors'), counts.error, counts.error > 0 ? t('stats.needsAttention') : t('stats.none'))}
+      ${statCard('rate', 'clock', t('stats.rateLimited'), limitedOrQueued, limitedOrQueued > 0 ? (counts.queued > 0 ? t('stats.queuedSub', { count: faNum(counts.queued) }) : t('stats.code429')) : t('stats.none'))}
+      ${statCard('error', 'alertTriangle', t('stats.errors'), problems, problems > 0 ? (counts.auth_error || counts.network ? t('stats.errorBreakdown', { auth: faNum(counts.auth_error), network: faNum(counts.network) }) : t('stats.needsAttention')) : t('stats.none'))}
     </div>`;
   }
 
@@ -5290,7 +6144,7 @@ const I18N = {
       <div class="progress-main">
         <div class="progress-top">
           <span class="progress-text">${batch.stopping ? t('progress.stopping') : t('progress.testing', { done: faNum(batch.done), total: faNum(batch.total) })}</span>
-          <span class="progress-sub">${t('progress.meta', { concurrency: faNum(data.settings.concurrency), timeout: faNum(data.settings.timeoutSec) })}</span>
+          <span class="progress-sub">${t('progress.meta', { concurrency: faNum(data.settings.concurrency), timeout: faNum(data.settings.timeoutSec), delay: faNum(getProviderPreset(getActiveProfile().provider).defaultDelayMs || 0) })}</span>
         </div>
         <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="${batch.total}" aria-valuenow="${batch.done}" aria-label="${t('progress.aria')}">
           <div class="progress-fill" style="width:${percent}%"></div>
@@ -5332,7 +6186,7 @@ const I18N = {
     const filters = [
       ['all', t('filter.all'), counts.total],
       ['active', t('filter.active'), counts.active],
-      ['errors', t('filter.errors'), counts.rate_limited + counts.error],
+      ['errors', t('filter.errors'), counts.rate_limited + counts.error + counts.auth_error + counts.network],
     ];
     els.toolbarHost.innerHTML = `<div class="toolbar">
       <div class="segmented" role="tablist" aria-label="${t('toolbar.filtersAria')}">
@@ -5356,9 +6210,22 @@ const I18N = {
         return { text: `${result.ms}ms`, title: t('result.activeTitle', { ms: result.ms }) };
       case 'rate_limited': {
         const detail = result.detail || (result.messageKey ? t(result.messageKey) : '') || result.message || t('result.rateFallback');
-        const text = t('result.rateDetail', { detail });
+        const text = t('result.rateDetail', { status: faNum(result.httpStatus || 429), detail });
         const title = `${text}${result.retryAfter ? `\nRetry-After: ${result.retryAfter}` : ''}`;
         return { text, title };
+      }
+      case 'auth_error': {
+        const message = result.messageKey ? t(result.messageKey, result) : t('http.unauthorized');
+        const detail = result.detail || '';
+        const text = [result.httpStatus ? String(result.httpStatus) : '', detail || message].filter(Boolean).join(' · ');
+        const title = [message, detail, result.httpStatus ? `HTTP ${result.httpStatus}` : ''].filter(Boolean).join('\n');
+        return { text, title };
+      }
+      case 'network': {
+        const message = result.messageKey ? t(result.messageKey, result) : t('test.networkFailed');
+        const detail = result.detail || (result.detailKey ? t(result.detailKey, result) : '');
+        const text = [message, detail !== message ? detail : ''].filter(Boolean).join(' · ');
+        return { text: text || t('test.networkFailed'), title: [message, detail].filter(Boolean).join('\n') };
       }
       case 'error': {
         const message = result.messageKey ? t(result.messageKey, result) : (result.message || t('result.unknownError'));
@@ -5372,8 +6239,22 @@ const I18N = {
       }
       case 'testing':
         return { text: t('result.testingDetail'), title: t('result.testingTitle') };
-      case 'queued':
+      case 'queued': {
+        if (result.queuedReason) {
+          const seconds = Number.isFinite(result.retryAt) ? Math.max(1, Math.ceil((result.retryAt - Date.now()) / 1000)) : 0;
+          const wait = seconds ? t('result.retryIn', { seconds: faNum(seconds) }) : '';
+          if (result.queuedReason === 'rate_limit') {
+            const detail = result.detail || (result.messageKey ? t(result.messageKey) : '') || t('result.rateFallback');
+            const base = t('result.rateDetail', { status: faNum(result.httpStatus || 429), detail });
+            return { text: [base, wait].filter(Boolean).join(' · '), title: [base, wait].filter(Boolean).join('\n') };
+          }
+          if (result.queuedReason === 'network') {
+            const detail = result.detail || (result.detailKey ? t(result.detailKey, result) : '') || (result.messageKey ? t(result.messageKey) : '') || t('test.networkFailed');
+            return { text: [detail, wait].filter(Boolean).join(' · '), title: [detail, wait].filter(Boolean).join('\n') };
+          }
+        }
         return { text: t('result.queuedDetail'), title: t('result.queuedTitle') };
+      }
       case 'cancelled':
         return { text: t('result.cancelledDetail'), title: t('result.cancelledTitle') };
       default:
@@ -5389,6 +6270,10 @@ const I18N = {
         return svgIcon('check', 18);
       case 'rate_limited':
         return svgIcon('clock', 17);
+      case 'auth_error':
+        return svgIcon('lock', 16);
+      case 'network':
+        return svgIcon('wifiOff', 17);
       case 'error':
         return svgIcon('alertTriangle', 17);
       case 'queued':
@@ -5617,7 +6502,9 @@ const I18N = {
     updateLanguageMedia();
     if (data) {
       renderProfileOptions();
-      updateEndpointPreview();
+      renderPresetOptions();
+      syncProviderModeUI();
+      renderAboutProviders();
       renderMain();
       if (runtime.chat.open) renderChat();
     }
@@ -5707,6 +6594,7 @@ const I18N = {
     if (dropdown.id === 'languageDropdown') setLanguage(option.dataset.value);
     else if (dropdown.id === 'themeDropdown') setThemePreference(option.dataset.value);
     else if (dropdown.id === 'profileDropdown') selectProfile(option.dataset.value);
+    else if (dropdown.id === 'presetDropdown') selectProviderPreset(option.dataset.value);
     closeDropdown(dropdown, true);
   }
 
@@ -5745,7 +6633,7 @@ const I18N = {
   function clearResultsIfBaseChanged(profile) {
     const testedBase = runtime.resultsBase.get(profile.id);
     if (testedBase === undefined) return;
-    if (testedBase !== normalizeBaseUrl(profile.baseUrl)) {
+    if (testedBase !== connectionIdentity(profile)) {
       runtime.results.delete(profile.id);
       runtime.resultsBase.delete(profile.id);
       scheduleMainRender();
@@ -5776,20 +6664,29 @@ const I18N = {
   function prepareConnection(profile) {
     if (!profile) return { error: t('validation.noProfile'), field: null };
     const name = (profile.name || '').trim();
+    const preset = getProviderPreset(profile.provider);
+    const fixedBase = Boolean(preset.fixedBaseUrl);
     const baseRaw = (profile.baseUrl || '').trim();
-    if (!baseRaw) {
-      return { error: t('validation.baseUrlMissing'), field: 'baseUrl' };
+    let baseUrl = fixedBase ? normalizeBaseUrl(preset.baseUrl) : '';
+    if (!fixedBase) {
+      if (!baseRaw) {
+        return { error: t('validation.baseUrlMissing'), field: 'baseUrl' };
+      }
+      let parsed;
+      try {
+        parsed = new URL(baseRaw);
+      } catch (error) {
+        return { error: t('validation.baseUrlInvalid'), field: 'baseUrl' };
+      }
+      if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+        return { error: t('validation.baseUrlProtocol'), field: 'baseUrl' };
+      }
+      baseUrl = normalizeBaseUrl(baseRaw);
     }
-    let parsed;
-    try {
-      parsed = new URL(baseRaw);
-    } catch (error) {
-      return { error: t('validation.baseUrlInvalid'), field: 'baseUrl' };
+    const apiKey = (profile.apiKey || '').trim();
+    if (preset.requiresApiKey && !apiKey) {
+      return { error: t('validation.apiKeyMissing', { provider: providerDisplayName(preset) }), field: 'apiKey' };
     }
-    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
-      return { error: t('validation.baseUrlProtocol'), field: 'baseUrl' };
-    }
-    const baseUrl = normalizeBaseUrl(baseRaw);
     const proxyRaw = (profile.proxyUrl || '').trim();
     if (proxyRaw && !isValidProxyUrl(proxyRaw)) {
       return { error: t('validation.proxyInvalid'), field: 'proxyUrl' };
@@ -5800,7 +6697,7 @@ const I18N = {
       profile.name = name;
       changed = true;
     }
-    if (profile.baseUrl !== baseUrl) {
+    if (!fixedBase && profile.baseUrl !== baseUrl) {
       profile.baseUrl = baseUrl;
       changed = true;
     }
@@ -5811,7 +6708,7 @@ const I18N = {
     if (changed) {
       if (data.activeProfileId === profile.id) {
         if (els.providerName.value !== profile.name) els.providerName.value = profile.name;
-        if (els.baseUrl.value !== profile.baseUrl) els.baseUrl.value = profile.baseUrl;
+        if (!fixedBase && els.baseUrl.value !== profile.baseUrl) els.baseUrl.value = profile.baseUrl;
         if (els.proxyUrl.value !== profile.proxyUrl) els.proxyUrl.value = profile.proxyUrl;
         renderProfileOptions();
         updateEndpointPreview();
@@ -5820,8 +6717,11 @@ const I18N = {
     flushPersist();
     return {
       conn: {
+        providerId: preset.id,
+        adapter: preset.adapter,
+        identity: connectionIdentity(profile),
         baseUrl,
-        apiKey: (profile.apiKey || '').trim(),
+        apiKey,
         proxyUrl: proxyRaw,
         name,
       },
@@ -5919,6 +6819,11 @@ const I18N = {
       return `${seconds}s`;
     }
     return '';
+  }
+
+  function retryAfterMsFromText(value) {
+    const match = String(value || '').match(/^(\d+(?:\.\d+)?)s$/);
+    return match ? Math.ceil(Number(match[1]) * 1000) : 0;
   }
 
   function setupNativeBridge() {
@@ -6119,6 +7024,222 @@ const I18N = {
     }
   }
 
+  async function geminiRequest({ conn, method = 'GET', path, query = null, body = null, timeoutMs, externalSignal = null, deadline = null }) {
+    const ownsDeadline = !deadline;
+    const dl = deadline || makeDeadline(timeoutMs, externalSignal);
+    let targetUrl;
+    try {
+      const built = new URL(`${conn.baseUrl}/${String(path || '').replace(/^\/+/, '')}`);
+      if (query) {
+        for (const [key, value] of Object.entries(query)) {
+          if (value !== undefined && value !== null && value !== '') built.searchParams.set(key, String(value));
+        }
+      }
+      targetUrl = built.toString();
+    } catch (error) {
+      if (ownsDeadline) dl.cleanup();
+      throw new ApiError('errors.network', { kind: 'network', viaProxy: Boolean(conn.proxyUrl), cause: error });
+    }
+    const requestUrl = applyProxy(targetUrl, conn.proxyUrl);
+    const headers = { Accept: 'application/json', 'x-goog-api-key': conn.apiKey };
+    if (method !== 'GET' && method !== 'HEAD') headers['Content-Type'] = 'application/json';
+    const payloadText = body != null ? JSON.stringify(body) : undefined;
+
+    try {
+      let response;
+      if (nativeBridge) {
+        let nativeResult;
+        try {
+          nativeResult = await nativeBridge.request(
+            'http',
+            { url: requestUrl, method, headers, body: payloadText != null ? payloadText : null },
+            dl.signal,
+          );
+        } catch (cause) {
+          if (dl.timedOut()) throw new ApiError('errors.timeout', { kind: 'timeout', timeoutMs });
+          if (dl.signal.aborted) throw new ApiError('errors.aborted', { kind: 'aborted' });
+          throw new ApiError('errors.network', { kind: 'network', viaProxy: Boolean(conn.proxyUrl), cause });
+        }
+        const headerMap = nativeResult.headers || {};
+        response = {
+          ok: nativeResult.status >= 200 && nativeResult.status < 300,
+          status: nativeResult.status,
+          headers: {
+            get(name) {
+              const lower = String(name).toLowerCase();
+              if (headerMap[lower] !== undefined) return String(headerMap[lower]);
+              if (headerMap[name] !== undefined) return String(headerMap[name]);
+              return null;
+            },
+          },
+          text: async () => nativeResult.text || '',
+        };
+      } else {
+        try {
+          response = await fetch(requestUrl, {
+            method,
+            headers,
+            body: payloadText,
+            signal: dl.signal,
+            mode: 'cors',
+            cache: 'no-store',
+            redirect: 'follow',
+          });
+        } catch (cause) {
+          if (dl.timedOut()) throw new ApiError('errors.timeout', { kind: 'timeout', timeoutMs });
+          if (dl.signal.aborted) throw new ApiError('errors.aborted', { kind: 'aborted' });
+          throw new ApiError('errors.network', { kind: 'network', viaProxy: Boolean(conn.proxyUrl), cause });
+        }
+      }
+
+      let text = '';
+      try {
+        text = await response.text();
+      } catch (cause) {
+        if (dl.timedOut()) throw new ApiError('errors.timeout', { kind: 'timeout', timeoutMs });
+        if (dl.signal.aborted) throw new ApiError('errors.aborted', { kind: 'aborted' });
+        throw new ApiError('errors.networkRead', { kind: 'network', viaProxy: Boolean(conn.proxyUrl), cause });
+      }
+
+      if (!response.ok) {
+        const parsed = parseErrorBody(text, conn.apiKey);
+        throw new ApiError(friendlyHttpKey(response.status), {
+          kind: 'http',
+          status: response.status,
+          detail: parsed.message,
+          code: parsed.code,
+          retryAfter: parseRetryAfter(response.headers.get('retry-after')),
+          viaProxy: Boolean(conn.proxyUrl),
+        });
+      }
+
+      if (!text.trim()) throw new ApiError('errors.emptyResponse', { kind: 'parse', status: response.status });
+      try {
+        return JSON.parse(text);
+      } catch (error) {
+        throw new ApiError('errors.invalidJson', { kind: 'parse', status: response.status });
+      }
+    } finally {
+      if (ownsDeadline) dl.cleanup();
+    }
+  }
+
+  function normalizeGeminiModelId(modelId) {
+    return String(modelId || '').replace(/^models\//, '').trim();
+  }
+
+  function geminiGenerationPath(modelId) {
+    return `models/${encodeURIComponent(normalizeGeminiModelId(modelId))}:generateContent`;
+  }
+
+  function geminiContents(history) {
+    return (history || [])
+      .filter((message) => message && (message.role === 'user' || message.role === 'assistant') && typeof message.content === 'string')
+      .map((message) => ({
+        role: message.role === 'assistant' ? 'model' : 'user',
+        parts: [{ text: message.content }],
+      }));
+  }
+
+  async function listGeminiModels(conn, timeoutMs, externalSignal = null) {
+    const dl = makeDeadline(timeoutMs, externalSignal);
+    const ids = [];
+    const seen = new Set();
+    let pageToken = '';
+    try {
+      for (let page = 0; page < 10; page += 1) {
+        const payload = await geminiRequest({
+          conn,
+          method: 'GET',
+          path: 'models',
+          query: { pageSize: 1000, pageToken },
+          deadline: dl,
+        });
+        const providerError = payloadErrorText(payload);
+        if (providerError) {
+          throw new ApiError('errors.provider', { kind: 'api', detail: cleanErrorText(providerError, conn.apiKey, 240) });
+        }
+        if (payload && Array.isArray(payload.models)) {
+          for (const item of payload.models) {
+            if (!item || typeof item !== 'object') continue;
+            const methods = Array.isArray(item.supportedGenerationMethods) ? item.supportedGenerationMethods : [];
+            if (methods.length && !methods.includes('generateContent')) continue;
+            const rawName = typeof item.name === 'string' ? item.name : (typeof item.id === 'string' ? item.id : '');
+            const id = normalizeGeminiModelId(rawName);
+            if (id && !seen.has(id)) {
+              seen.add(id);
+              ids.push(id);
+            }
+          }
+        }
+        if (!payload || !payload.nextPageToken) break;
+        pageToken = payload.nextPageToken;
+      }
+      ids.sort((a, b) => a.localeCompare(b, 'en', { numeric: true, sensitivity: 'base' }));
+      return ids;
+    } finally {
+      dl.cleanup();
+    }
+  }
+
+  async function testGeminiModel(conn, modelId, timeoutMs, externalSignal) {
+    const started = performance.now();
+    const dl = makeDeadline(timeoutMs, externalSignal);
+    const contents = geminiContents([{ role: 'user', content: 'Reply with exactly: OK' }]);
+    const attempts = [
+      { contents, generationConfig: { temperature: 0, maxOutputTokens: 16 } },
+      { contents },
+    ];
+    try {
+      for (let index = 0; index < attempts.length; index += 1) {
+        try {
+          const payload = await geminiRequest({
+            conn,
+            method: 'POST',
+            path: geminiGenerationPath(modelId),
+            body: attempts[index],
+            deadline: dl,
+          });
+          const providerError = payloadErrorText(payload);
+          if (providerError) {
+            throw new ApiError('errors.provider', { kind: 'api', detail: cleanErrorText(providerError, conn.apiKey, 200) });
+          }
+          if (!payload || !Array.isArray(payload.candidates) || payload.candidates.length === 0) {
+            throw new ApiError('errors.noChoices', { kind: 'parse' });
+          }
+          return {
+            status: 'active',
+            ms: Math.max(0, Math.round(performance.now() - started)),
+            httpStatus: 200,
+            checkedAt: Date.now(),
+          };
+        } catch (error) {
+          if (index === 0 && error instanceof ApiError && error.kind === 'http' && error.status === 400) {
+            const text = `${error.detail || ''} ${error.code || ''}`.toLowerCase();
+            if (!/api key|api_key|invalid key|permission/.test(text)) continue;
+          }
+          throw error;
+        }
+      }
+      throw new ApiError('errors.noChoices', { kind: 'parse' });
+    } catch (error) {
+      return testFailureFromError(error, dl, timeoutMs);
+    } finally {
+      dl.cleanup();
+    }
+  }
+
+  async function geminiChat(conn, modelId, history, timeoutMs, externalSignal) {
+    return geminiRequest({
+      conn,
+      method: 'POST',
+      path: geminiGenerationPath(modelId),
+      body: { contents: geminiContents(history) },
+      timeoutMs,
+      externalSignal,
+    });
+  }
+
   function payloadErrorText(payload) {
     if (!payload || typeof payload !== 'object' || Array.isArray(payload)) return '';
     const err = payload.error;
@@ -6173,23 +7294,36 @@ const I18N = {
   function testFailureFromError(err, dl, timeoutMs) {
     if (dl.timedOut()) {
       return {
-        status: 'error',
+        status: 'network',
+        networkKind: 'timeout',
         messageKey: 'test.timeout',
         detailKey: 'test.timeoutDetail',
         seconds: Math.round(timeoutMs / 1000),
-        network: false,
+        retryable: true,
       };
     }
     if (dl.signal.aborted) return { status: 'cancelled' };
     if (err instanceof ApiError) {
       if (err.kind === 'http') {
-        if (err.status === 429) {
+        if (err.status === 401 || err.status === 403) {
+          return {
+            status: 'auth_error',
+            httpStatus: err.status,
+            messageKey: err.messageKey || friendlyHttpKey(err.status),
+            detail: err.detail || '',
+            retryable: false,
+          };
+        }
+        if (err.status === 429 || err.status === 503) {
+          const retryAfter = err.retryAfter || '';
           return {
             status: 'rate_limited',
-            httpStatus: 429,
-            messageKey: 'http.rateLimited',
+            httpStatus: err.status,
+            messageKey: err.status === 429 ? 'http.rateLimited' : friendlyHttpKey(err.status),
             detail: err.detail || '',
-            retryAfter: err.retryAfter || '',
+            retryAfter,
+            retryAfterMs: retryAfterMsFromText(retryAfter),
+            retryable: true,
           };
         }
         return {
@@ -6201,17 +7335,18 @@ const I18N = {
       }
       if (err.kind === 'network') {
         return {
-          status: 'error',
+          status: 'network',
           messageKey: err.viaProxy ? 'test.proxyFailed' : (nativeBridge ? 'test.networkFailedNative' : 'test.networkFailed'),
           detailKey: err.viaProxy ? 'test.proxyFailedDetail' : (nativeBridge ? 'test.networkNativeDetail' : 'test.networkDirectDetail'),
           network: true,
           viaProxy: Boolean(err.viaProxy),
+          retryable: true,
         };
       }
       if (err.kind === 'parse') return { status: 'error', messageKey: 'test.invalid', detailKey: err.messageKey || 'errors.invalidJson' };
       if (err.kind === 'api') return { status: 'error', messageKey: 'test.providerError', detail: err.detail || '' };
       if (err.kind === 'timeout') {
-        return { status: 'error', messageKey: 'test.timeout', detailKey: 'test.timeoutDetail', seconds: Math.round((err.timeoutMs || timeoutMs) / 1000) };
+        return { status: 'network', networkKind: 'timeout', messageKey: 'test.timeout', detailKey: 'test.timeoutDetail', seconds: Math.round((err.timeoutMs || timeoutMs) / 1000), retryable: true };
       }
       if (err.kind === 'empty') return { status: 'error', messageKey: 'test.invalid', detailKey: 'errors.emptyFromModel' };
       return { status: 'error', messageKey: 'test.apiError', detail: err.detail || '' };
@@ -6297,12 +7432,17 @@ const I18N = {
     renderMain();
 
     try {
-      const payload = await apiRequest({ conn, method: 'GET', path: 'models', timeoutMs });
-      const providerError = payloadErrorText(payload);
-      if (providerError) {
-        throw new ApiError('errors.provider', { kind: 'api', detail: cleanErrorText(providerError, conn.apiKey, 240) });
+      let ids;
+      if (conn.adapter === 'gemini') {
+        ids = await listGeminiModels(conn, timeoutMs);
+      } else {
+        const payload = await apiRequest({ conn, method: 'GET', path: 'models', timeoutMs });
+        const providerError = payloadErrorText(payload);
+        if (providerError) {
+          throw new ApiError('errors.provider', { kind: 'api', detail: cleanErrorText(providerError, conn.apiKey, 240) });
+        }
+        ids = extractModelIds(payload);
       }
-      const ids = extractModelIds(payload);
       if (!ids.length) {
         setErrorAlert('fetch.emptyTitle', { messageKey: 'fetch.emptyMessage' });
         showToast(t('fetch.noModelsToast'), 'info');
@@ -6320,7 +7460,7 @@ const I18N = {
         const added = ids.filter((id) => !oldIds.includes(id));
         profile.models = next;
         if (removed.length) pruneModelState(profile.id, removed);
-        runtime.resultsBase.set(profile.id, conn.baseUrl);
+        runtime.resultsBase.set(profile.id, conn.identity);
         profile.updatedAt = Date.now();
         flushPersist();
         renderSidebar();
@@ -6368,6 +7508,35 @@ const I18N = {
     renderMain();
   }
 
+  function retryableModelIds(profile) {
+    const results = runtime.results.get(profile.id);
+    if (!results) return [];
+    const testedBase = runtime.resultsBase.get(profile.id);
+    if (testedBase !== undefined && testedBase !== connectionIdentity(profile)) return [];
+    return profile.models
+      .filter((model) => {
+        const result = results.get(model.id);
+        return Boolean(result && result.retryable && ['queued', 'rate_limited', 'network'].includes(result.status));
+      })
+      .map((model) => model.id);
+  }
+
+  function retryDelayMsForResult(result, attempt) {
+    const retryAfterMs = Number(result.retryAfterMs) || 0;
+    if (retryAfterMs > 0) return retryAfterMs;
+    return Math.min(30000, 1000 * Math.pow(2, Math.max(0, attempt - 1)));
+  }
+
+  function updateRetryQueuedButton() {
+    if (!data || !els.retryQueuedBtn) return;
+    const count = retryableModelIds(getActiveProfile()).length;
+    if (els.retryQueuedCount) {
+      els.retryQueuedCount.hidden = count === 0;
+      els.retryQueuedCount.textContent = faNum(count);
+    }
+    els.retryQueuedBtn.disabled = isLocked() || count === 0;
+  }
+
   async function startTestAll() {
     if (runtime.batch.running) {
       stopTestAll();
@@ -6375,27 +7544,43 @@ const I18N = {
     }
     if (runtime.fetch.running) return;
     const profile = getActiveProfile();
+    if (!profile.models.length) {
+      showToast(t('test.needModel'), 'info');
+      return;
+    }
+    await runTestBatch(profile.models.map((model) => model.id));
+  }
+
+  async function retryQueuedModels() {
+    if (runtime.batch.running || runtime.fetch.running) return;
+    const profile = getActiveProfile();
+    const ids = retryableModelIds(profile);
+    if (!ids.length) {
+      showToast(t('retry.noneToast'), 'info');
+      return;
+    }
+    await runTestBatch(ids);
+  }
+
+  async function runTestBatch(ids) {
+    if (!Array.isArray(ids) || !ids.length) return;
+    const profile = getActiveProfile();
     const prepared = prepareConnection(profile);
     if (prepared.error) {
       handleConnectionError(prepared);
       return;
     }
     const conn = prepared.conn;
-    if (!profile.models.length) {
-      showToast(t('test.needModel'), 'info');
-      return;
-    }
-
-    const ids = profile.models.map((model) => model.id);
     const timeoutMs = clamp(Number(data.settings.timeoutSec) || 20, 5, 120) * 1000;
     const concurrency = clamp(Math.floor(Number(data.settings.concurrency) || 3), 1, 10);
+    const provider = getProviderPreset(profile.provider);
+    const startDelayMs = clamp(Math.round(Number(provider.defaultDelayMs) || 0), 0, 60000);
     const runId = ++runtime.batch.runId;
     const controller = new AbortController();
     const resultMap = getResultMap(profile.id);
-    resultMap.clear();
-    for (const id of ids) resultMap.set(id, { status: 'queued' });
-    runtime.resultsBase.set(profile.id, conn.baseUrl);
+    runtime.resultsBase.set(profile.id, conn.identity);
     runtime.alert = null;
+    for (const id of ids) resultMap.set(id, { status: 'queued', attempts: 0 });
     runtime.batch = {
       running: true,
       stopping: false,
@@ -6407,65 +7592,149 @@ const I18N = {
     };
     renderMain();
 
-    let nextIndex = 0;
-    const worker = async () => {
-      while (!controller.signal.aborted) {
-        const index = nextIndex;
-        nextIndex += 1;
-        if (index >= ids.length) return;
-        const id = ids[index];
-        if (!profile.models.some((model) => model.id === id)) {
-          resultMap.delete(id);
-          runtime.batch.done += 1;
-          scheduleMainRender();
-          continue;
-        }
-        resultMap.set(id, { status: 'testing' });
-        scheduleMainRender();
-        let result;
-        try {
-          result = await testModel(conn, id, timeoutMs, controller.signal);
-        } catch (error) {
-          result = { status: 'error', messageKey: 'test.unexpected', detailKey: 'errors.testRun' };
-        }
-        if (runId !== runtime.batch.runId) return;
-        if (controller.signal.aborted) {
-          const current = resultMap.get(id);
-          if (current && (current.status === 'queued' || current.status === 'testing')) resultMap.set(id, { status: 'cancelled' });
-        } else {
-          resultMap.set(id, result);
-          if (result.network && !nativeBridge) setCorsAlert(conn);
-        }
-        runtime.batch.done += 1;
-        scheduleMainRender();
+    let done = 0;
+    let active = 0;
+    let lastStart = -Infinity;
+    let stopped = false;
+    let timer = null;
+    let resolveRun = null;
+    const queue = [];
+    const delayed = [];
+    const finished = new Promise((resolve) => { resolveRun = resolve; });
+    const alive = () => runId === runtime.batch.runId && !stopped && !controller.signal.aborted;
+    const maybeFinish = () => {
+      if (active === 0 && queue.length === 0 && delayed.length === 0 && resolveRun) {
+        const resolve = resolveRun;
+        resolveRun = null;
+        resolve();
       }
     };
 
-    const workerCount = Math.min(concurrency, ids.length);
-    try {
-      await Promise.all(Array.from({ length: workerCount }, () => worker()));
-    } finally {
-      if (runId === runtime.batch.runId) {
-        if (controller.signal.aborted) {
-          for (const id of ids) {
-            const current = resultMap.get(id);
-            if (current && (current.status === 'queued' || current.status === 'testing')) resultMap.set(id, { status: 'cancelled' });
-          }
-        }
-        runtime.batch.running = false;
-        runtime.batch.stopping = false;
-        runtime.batch.controller = null;
-        if (controller.signal.aborted) {
-          showToast(t('test.stoppedToast'), 'info');
-        } else {
-          const counts = countsFor(profile);
-          const parts = [t('test.partActive', { count: faNum(counts.active) })];
-          if (counts.rate_limited) parts.push(t('test.partLimited', { count: faNum(counts.rate_limited) }));
-          if (counts.error) parts.push(t('test.partErrors', { count: faNum(counts.error) }));
-          showToast(`${t('test.donePrefix')}: ${parts.join(' · ')}`, counts.active > 0 ? 'success' : 'info');
-        }
-        renderMain();
+    const schedule = () => {
+      if (timer) {
+        window.clearTimeout(timer);
+        timer = null;
       }
+      if (!alive()) {
+        if (active === 0) maybeFinish();
+        return;
+      }
+      const now = performance.now();
+      for (let index = delayed.length - 1; index >= 0; index -= 1) {
+        if (delayed[index].notBefore <= now) queue.push(delayed.splice(index, 1)[0]);
+      }
+      while (queue.length && active < concurrency) {
+        const wait = lastStart + startDelayMs - performance.now();
+        if (wait > 0) {
+          timer = window.setTimeout(schedule, Math.ceil(wait));
+          return;
+        }
+        const task = queue.shift();
+        if (!profile.models.some((model) => model.id === task.id)) {
+          resultMap.delete(task.id);
+          done += 1;
+          runtime.batch.done = done;
+          scheduleMainRender();
+          continue;
+        }
+        active += 1;
+        lastStart = performance.now();
+        resultMap.set(task.id, { status: 'testing', attempts: task.attempts });
+        scheduleMainRender();
+        runTask(task).catch(() => {});
+      }
+      if (!timer && queue.length === 0 && active < concurrency && delayed.length) {
+        const nextAt = Math.min(...delayed.map((task) => task.notBefore));
+        timer = window.setTimeout(schedule, Math.max(1, Math.ceil(nextAt - performance.now())));
+      }
+      maybeFinish();
+    };
+
+    const runTask = async (task) => {
+      let result;
+      try {
+        result = conn.adapter === 'gemini'
+          ? await testGeminiModel(conn, task.id, timeoutMs, controller.signal)
+          : await testModel(conn, task.id, timeoutMs, controller.signal);
+      } catch (error) {
+        result = { status: 'error', messageKey: 'test.unexpected', detailKey: 'errors.testRun' };
+      }
+      active = Math.max(0, active - 1);
+      if (!alive()) {
+        if (resultMap.has(task.id)) resultMap.set(task.id, { status: 'cancelled' });
+        done += 1;
+        runtime.batch.done = done;
+        scheduleMainRender();
+        maybeFinish();
+        return;
+      }
+      const attempt = (task.attempts || 0) + 1;
+      const retryable = Boolean(result.retryable);
+      const willRetry = Boolean(data.settings.autoRetry) && retryable && attempt < TEST_MAX_ATTEMPTS;
+      if (willRetry) {
+        const waitMs = retryDelayMsForResult(result, attempt);
+        resultMap.set(task.id, {
+          ...result,
+          status: 'queued',
+          queuedReason: result.status === 'rate_limited' ? 'rate_limit' : 'network',
+          retryAt: Date.now() + waitMs,
+          retryDelayMs: waitMs,
+          attempts: attempt,
+          retryable: true,
+        });
+        delayed.push({ id: task.id, attempts: attempt, notBefore: performance.now() + waitMs });
+        scheduleMainRender();
+        schedule();
+        return;
+      }
+      resultMap.set(task.id, { ...result, attempts: attempt, retryable });
+      done += 1;
+      runtime.batch.done = done;
+      if (result.network && !nativeBridge) setCorsAlert(conn);
+      scheduleMainRender();
+      schedule();
+    };
+
+    const onAbort = () => {
+      stopped = true;
+      if (timer) {
+        window.clearTimeout(timer);
+        timer = null;
+      }
+      for (const task of queue.splice(0)) {
+        resultMap.set(task.id, { status: 'cancelled' });
+        done += 1;
+      }
+      for (const task of delayed.splice(0)) {
+        resultMap.set(task.id, { status: 'cancelled' });
+        done += 1;
+      }
+      runtime.batch.done = done;
+      scheduleMainRender();
+      if (active === 0) maybeFinish();
+    };
+
+    for (const id of ids) queue.push({ id, attempts: 0 });
+    controller.signal.addEventListener('abort', onAbort, { once: true });
+    schedule();
+    await finished;
+
+    if (runId === runtime.batch.runId) {
+      runtime.batch.running = false;
+      runtime.batch.stopping = false;
+      runtime.batch.controller = null;
+      if (controller.signal.aborted) {
+        showToast(t('test.stoppedToast'), 'info');
+      } else {
+        const counts = countsFor(profile);
+        const parts = [t('test.partActive', { count: faNum(counts.active) })];
+        if (counts.rate_limited) parts.push(t('test.partLimited', { count: faNum(counts.rate_limited) }));
+        if (counts.auth_error) parts.push(t('test.partAuth', { count: faNum(counts.auth_error) }));
+        if (counts.network) parts.push(t('test.partNetwork', { count: faNum(counts.network) }));
+        if (counts.error) parts.push(t('test.partErrors', { count: faNum(counts.error) }));
+        showToast(`${t('test.donePrefix')}: ${parts.join(' · ')}`, counts.active > 0 ? 'success' : 'info');
+      }
+      renderMain();
     }
   }
 
@@ -6656,6 +7925,16 @@ const I18N = {
 
   function extractAssistantContent(payload) {
     if (!payload || typeof payload !== 'object') return '';
+    if (Array.isArray(payload.candidates) && payload.candidates.length) {
+      const parts = payload.candidates[0]?.content?.parts;
+      if (Array.isArray(parts)) {
+        return parts
+          .map((part) => (part && typeof part.text === 'string' ? part.text : ''))
+          .join('')
+          .trim();
+      }
+      return '';
+    }
     const choices = Array.isArray(payload.choices) ? payload.choices : [];
     if (!choices.length) return '';
     const first = choices[0];
@@ -6738,14 +8017,16 @@ const I18N = {
       .map((message) => ({ role: message.role, content: message.content }));
 
     try {
-      const payload = await apiRequest({
-        conn,
-        method: 'POST',
-        path: 'chat/completions',
-        body: { model: chat.modelId, messages: history, stream: false },
-        timeoutMs: CHAT_TIMEOUT_MS,
-        externalSignal: controller.signal,
-      });
+      const payload = conn.adapter === 'gemini'
+        ? await geminiChat(conn, chat.modelId, history, CHAT_TIMEOUT_MS, controller.signal)
+        : await apiRequest({
+            conn,
+            method: 'POST',
+            path: 'chat/completions',
+            body: { model: chat.modelId, messages: history, stream: false },
+            timeoutMs: CHAT_TIMEOUT_MS,
+            externalSignal: controller.signal,
+          });
       if (chat.controller !== controller) return;
       const providerError = payloadErrorText(payload);
       if (providerError) {
@@ -7141,23 +8422,32 @@ const I18N = {
     if (isLocked()) return;
     const profile = getActiveProfile();
     const name = (profile.name || '').trim();
+    const preset = getProviderPreset(profile.provider);
+    const fixedBase = Boolean(preset.fixedBaseUrl);
     const baseRaw = (profile.baseUrl || '').trim();
-    if (!baseRaw) {
-      showToast(t('validation.baseUrlMissing'), 'error');
-      focusField('baseUrl');
-      return;
+    if (!fixedBase) {
+      if (!baseRaw) {
+        showToast(t('validation.baseUrlMissing'), 'error');
+        focusField('baseUrl');
+        return;
+      }
+      let parsed;
+      try {
+        parsed = new URL(baseRaw);
+      } catch (error) {
+        showToast(t('validation.baseUrlInvalid'), 'error');
+        focusField('baseUrl');
+        return;
+      }
+      if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+        showToast(t('validation.baseUrlProtocol'), 'error');
+        focusField('baseUrl');
+        return;
+      }
     }
-    let parsed;
-    try {
-      parsed = new URL(baseRaw);
-    } catch (error) {
-      showToast(t('validation.baseUrlInvalid'), 'error');
-      focusField('baseUrl');
-      return;
-    }
-    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
-      showToast(t('validation.baseUrlProtocol'), 'error');
-      focusField('baseUrl');
+    if (preset.requiresApiKey && !(profile.apiKey || '').trim()) {
+      showToast(t('validation.apiKeyMissing', { provider: providerDisplayName(preset) }), 'error');
+      focusField('apiKey');
       return;
     }
     const proxy = (profile.proxyUrl || '').trim();
@@ -7167,14 +8457,15 @@ const I18N = {
       return;
     }
     profile.name = name;
-    profile.baseUrl = normalizeBaseUrl(baseRaw);
+    if (!fixedBase) profile.baseUrl = normalizeBaseUrl(baseRaw);
     profile.proxyUrl = proxy;
     profile.updatedAt = Date.now();
     els.providerName.value = profile.name;
-    els.baseUrl.value = profile.baseUrl;
+    if (!fixedBase) els.baseUrl.value = profile.baseUrl;
     els.proxyUrl.value = profile.proxyUrl;
     renderProfileOptions();
-    updateEndpointPreview();
+    renderPresetOptions();
+    syncProviderModeUI();
     flushPersist();
     updateTopButtons();
     showToast(t('save.profileSuccess'), 'success');
@@ -7244,6 +8535,7 @@ const I18N = {
   }
 
   function renderBaseUrlSuggestions(site, suggestions) {
+    cancelBaseUrlProbe();
     els.baseUrlResultsHint.textContent = t('baseUrl.resultsHint', { host: `${site.hostname}${site.port}` });
     els.baseUrlSuggestions.innerHTML = suggestions
       .map(
@@ -7251,6 +8543,7 @@ const I18N = {
           <div class="url-suggestion-copy">
             <span class="url-suggestion-tag">${t(item.kind === 'primary' ? 'baseUrl.recommended' : 'baseUrl.alternative')}</span>
             <code dir="ltr">${escapeHtml(item.url)}</code>
+            <p class="url-probe-status" data-state="idle" hidden></p>
           </div>
           <div class="url-suggestion-actions">
             <button type="button" class="btn btn--sm btn--secondary" data-url-action="use" data-url="${escapeHtml(item.url)}">${t('baseUrl.use')}</button>
@@ -7288,6 +8581,109 @@ const I18N = {
 
   function closeBaseUrlDialog() {
     if (els.baseUrlDialog.open) els.baseUrlDialog.close();
+  }
+
+  function cancelBaseUrlProbe() {
+    const probe = runtime.baseUrlProbe;
+    probe.runId += 1;
+    if (probe.controller) {
+      try { probe.controller.abort(); } catch (error) {}
+    }
+    probe.controller = null;
+    probe.running = false;
+    if (els.baseUrlProbeBtn) els.baseUrlProbeBtn.disabled = false;
+    if (els.baseUrlProbeLabel) els.baseUrlProbeLabel.textContent = t('baseUrl.probeButton');
+  }
+
+  async function probeBaseUrlCandidates() {
+    if (!data || runtime.baseUrlProbe.running || isLocked()) return;
+    const rows = Array.from(els.baseUrlSuggestions.querySelectorAll('.url-suggestion'));
+    if (!rows.length) return;
+    const profile = getActiveProfile();
+    const proxyRaw = (profile.proxyUrl || '').trim();
+    if (proxyRaw && !isValidProxyUrl(proxyRaw)) {
+      showFormError(els.baseUrlDialogError, t('validation.proxyInvalid'));
+      return;
+    }
+    hideFormError(els.baseUrlDialogError);
+    const probe = runtime.baseUrlProbe;
+    const runId = ++probe.runId;
+    const controller = new AbortController();
+    probe.running = true;
+    probe.controller = controller;
+    els.baseUrlProbeBtn.disabled = true;
+    els.baseUrlProbeLabel.textContent = t('baseUrl.probeChecking');
+    const perTimeout = Math.max(3, Math.min(Number(data.settings.timeoutSec) || 8, 8)) * 1000;
+    const apiKey = (profile.apiKey || '').trim();
+
+    try {
+      for (const row of rows) {
+        if (runId !== probe.runId) return;
+        const url = row.querySelector('code')?.textContent.trim() || '';
+        const status = row.querySelector('.url-probe-status');
+        if (!status || !url) continue;
+        status.hidden = false;
+        status.dataset.state = 'checking';
+        status.textContent = t('baseUrl.probeChecking');
+        const conn = {
+          providerId: DEFAULT_PROVIDER_ID,
+          adapter: 'openai',
+          identity: `${DEFAULT_PROVIDER_ID}|${normalizeBaseUrl(url)}`,
+          baseUrl: normalizeBaseUrl(url),
+          apiKey,
+          proxyUrl: proxyRaw,
+          name: '',
+        };
+        let outcome;
+        try {
+          const payload = await apiRequest({ conn, method: 'GET', path: 'models', timeoutMs: perTimeout, externalSignal: controller.signal });
+          const providerError = payloadErrorText(payload);
+          if (providerError) {
+            outcome = { state: 'error', text: cleanErrorText(providerError, apiKey, 160) };
+          } else {
+            const ids = extractModelIds(payload);
+            outcome = ids.length
+              ? { state: 'ok', text: t('baseUrl.probeOk', { count: faNum(ids.length) }) }
+              : { state: 'error', text: t('baseUrl.probeEmpty') };
+          }
+        } catch (error) {
+          if (runId !== probe.runId) return;
+          if (error instanceof ApiError) {
+            if (error.kind === 'http') {
+              if (error.status === 401 || error.status === 403) {
+                outcome = { state: 'error', text: `${t('baseUrl.probeUnauthorized')} (${error.status})` };
+              } else if (error.status === 404) {
+                outcome = { state: 'error', text: `${t('baseUrl.probeNotFound')} (404)` };
+              } else {
+                const detail = error.detail ? ` · ${cleanErrorText(error.detail, apiKey, 140)}` : '';
+                outcome = { state: 'error', text: `${t('baseUrl.probeHttpError', { status: error.status })}${detail}` };
+              }
+            } else if (error.kind === 'network') {
+              const key = error.viaProxy ? 'baseUrl.probeNetworkProxy' : (nativeBridge ? 'baseUrl.probeNetworkNative' : 'baseUrl.probeNetwork');
+              outcome = { state: 'network', text: t(key) };
+            } else if (error.kind === 'timeout') {
+              outcome = { state: 'error', text: t('baseUrl.probeTimeout') };
+            } else if (error.kind === 'aborted') {
+              return;
+            } else {
+              outcome = { state: 'error', text: t('baseUrl.probeGenericError') };
+            }
+          } else {
+            outcome = { state: 'error', text: t('baseUrl.probeGenericError') };
+          }
+        }
+        if (runId !== probe.runId) return;
+        status.dataset.state = outcome.state;
+        status.textContent = outcome.text;
+      }
+    } finally {
+      if (runId === probe.runId) {
+        probe.running = false;
+        probe.controller = null;
+        els.baseUrlProbeBtn.disabled = false;
+        els.baseUrlProbeLabel.textContent = t('baseUrl.probeButton');
+      }
+    }
   }
 
   function suggestFromSite() {
@@ -7346,6 +8742,7 @@ const I18N = {
 
   function openAboutDialog() {
     closeAllDropdowns(false);
+    renderAboutProviders();
     updateLanguageMedia();
     if (!els.aboutDialog.open) els.aboutDialog.showModal();
   }
@@ -7497,6 +8894,11 @@ const I18N = {
     els.saveProfileBtn.addEventListener('click', saveProfileExplicit);
     els.concurrency.addEventListener('change', onTestSettingsChange);
     els.timeoutSec.addEventListener('change', onTestSettingsChange);
+    els.autoRetry.addEventListener('change', () => {
+      data.settings.autoRetry = Boolean(els.autoRetry.checked);
+      flushPersist();
+    });
+    els.retryQueuedBtn.addEventListener('click', retryQueuedModels);
     els.fetchModelsBtn.addEventListener('click', fetchModels);
     els.testAllBtn.addEventListener('click', startTestAll);
     els.addModelBtn.addEventListener('click', () => openModelDialog('add'));
@@ -7507,13 +8909,15 @@ const I18N = {
     els.languageTrigger.addEventListener('click', onPreferenceTriggerClick);
     els.themeTrigger.addEventListener('click', onPreferenceTriggerClick);
     els.profileTrigger.addEventListener('click', onPreferenceTriggerClick);
-    [els.languageMenu, els.themeMenu, els.profileMenu].forEach((menu) => {
+    els.presetTrigger.addEventListener('click', onPreferenceTriggerClick);
+    [els.languageMenu, els.themeMenu, els.profileMenu, els.presetMenu].forEach((menu) => {
       menu.addEventListener('click', onPreferenceMenuClick);
       menu.addEventListener('keydown', onPreferenceMenuKeydown);
     });
     document.addEventListener('click', onDocumentClickForDropdowns);
 
     els.detectBaseUrlBtn.addEventListener('click', openBaseUrlHelper);
+    els.updateProvidersBtn.addEventListener('click', updateProvidersFromGitHub);
     els.baseUrlForm.addEventListener('submit', (event) => {
       event.preventDefault();
       suggestFromSite();
@@ -7521,6 +8925,8 @@ const I18N = {
     els.baseUrlDialogClose.addEventListener('click', closeBaseUrlDialog);
     els.baseUrlDialogCancel.addEventListener('click', closeBaseUrlDialog);
     els.baseUrlDialog.addEventListener('click', closeDialogOnBackdrop);
+    els.baseUrlDialog.addEventListener('close', cancelBaseUrlProbe);
+    els.baseUrlProbeBtn.addEventListener('click', probeBaseUrlCandidates);
     els.baseUrlSuggestions.addEventListener('click', (event) => {
       const target = event.target instanceof Element ? event.target.closest('[data-url-action]') : null;
       if (!target) return;
@@ -7604,6 +9010,11 @@ const I18N = {
       } catch (error) {
         runtime.nativeSecrets = false;
       }
+    }
+    const cachedProviders = readCachedProviders();
+    if (cachedProviders) {
+      runtime.providers.list = cachedProviders;
+      runtime.providers.source = 'cache';
     }
     data = loadData();
     if (runtime.nativeSecrets && !data.settings.safeMode) {

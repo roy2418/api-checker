@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2027-01-02",
+  "providers": [
+    {
+      "id": "google-gemini",
+      "name": "Google AI Studio (Gemini)",
+      "type": "gemini",
+      "baseUrl": "https://generativelanguage.googleapis.com/v1beta",
+      "freeTier": true,
+      "defaultDelayMs": 500,
+      "keyPrefix": "AIza",
+      "logo": "assets/providers/google-ai-studio.svg"
+    }
+  ]
+}
